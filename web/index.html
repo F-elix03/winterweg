@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="8"><meta name="ww-native" content="2">
+<meta name="ww-version" content="9"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt einen Kalorien- und Nährstofftracker, Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -89,6 +89,9 @@ summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:fl
 <input id="kq" class="f" style="margin-top:12px" type="search" autocomplete="off" placeholder="Über 7.000 Lebensmittel suchen" aria-label="Lebensmittel suchen"><button id="scan" class="main" style="width:100%;margin-top:10px" hidden>Strichcode scannen</button><p id="scmsg" role="status" style="margin-top:10px" hidden></p><div id="hits"></div><div id="recent"></div>
 <div id="pick" hidden><b id="pname" style="font-size:20px"></b><p id="pinfo" class="mut"></p><p id="pwarn" style="color:var(--hit);font-weight:600" hidden></p><label style="display:block;margin-top:10px">Menge in Gramm oder ml<input id="pg" class="f" type="number" inputmode="numeric" min="1" max="3000"></label><div id="pport" class="act" style="justify-content:start;margin-top:10px"></div><p id="pk" style="font-weight:700;font-size:20px;margin:12px 0"></p><div class="act" style="justify-content:start"><button id="padd" class="main">Eintragen</button><button id="pno">Abbrechen</button></div></div>
 <details id="kown" style="margin-top:16px"><summary>Selbst eingeben</summary><p class="mut">Für alles, was nicht in der Liste steht. Die Werte findest du auf der Packung.</p><form id="kform"><div class="two"><label style="grid-column:1/-1">Name<input id="on" class="f" maxlength="50" required></label><label>kcal pro 100 g<input id="ok" class="f" type="number" inputmode="decimal" min="0" max="900" step="any" required></label><label>Eiweiß pro 100 g<input id="op" class="f" type="number" inputmode="decimal" min="0" max="100" step="any"></label></div><button class="main" style="margin-top:12px">Weiter zur Menge</button></form></details></div></section>
+<style>.rec{border-top:2px solid var(--line);padding:16px 0}.rec>b{font-size:20px;line-height:1.25;display:block}.rec p{margin:4px 0}.rec .act{justify-content:start;margin-top:10px}.why{color:var(--hit);font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}</style>
+<section class="band" id="recs"><div class="in"><h2 id="rtitle"></h2><p id="rlearn" class="mut" style="margin:6px 0 14px"></p><div id="rlist"></div><div class="act" style="justify-content:start;margin-top:6px"><button id="rmore">Andere Vorschläge</button></div><p id="rswap" style="margin-top:14px" hidden></p>
+<details id="rset" style="margin-top:16px"><summary>Vorschläge anpassen</summary><p>Was soll ich nicht vorschlagen?</p><div id="rno" class="chips"></div><p class="mut" style="margin-top:12px;font-size:15px">Bei Allergien oder Unverträglichkeiten verlass dich nicht auf diese Auswahl, sondern prüf immer die Zutaten.</p><button id="rreset" style="margin-top:12px">Bewertungen löschen</button></details></div></section>
 <style>.nr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0}.nr .bar{flex-basis:100%}.nr b .mut{font-weight:500}#ntip{margin-top:14px}</style>
 <section class="band"><div class="in"><h2>Vitamine und Mineralstoffe</h2><div class="seg"><button id="n-tag">Dieser Tag</button><button id="n-woche">Schnitt 7 Tage</button></div><div id="nlist" style="margin-top:12px"></div><div id="ntip"></div>
 <p class="mut" style="font-size:15px;margin-top:14px">Das ist eine Schätzung. Einen Mangel kann nur eine Ärztin oder ein Arzt feststellen, nimm deshalb keine Präparate nur wegen dieser Werte. Vitamin D bildet dein Körper vor allem durch Sonne. Jodsalz und selbst eingegebene Produkte sind kaum oder nicht erfasst. In Schwangerschaft und Stillzeit gelten andere Werte.</p></div></section>
@@ -198,6 +201,73 @@ function pick(f){cur=f;sc('');$('pwarn').hidden=!f.warn;$('pwarn').textContent=f
 const grams=()=>Math.max(0,Math.min(3000,+$('pg').value||0));
 const calc=()=>{$('pk').textContent=cur?num(cur.k*grams()/100)+' kcal':'';$('padd').disabled=!grams()||!ready};
 const unpick=()=>{cur=null;$('pick').hidden=true;$('kq').value='';drawHits()};
+// ---- Empfehlungen: lernen nur aus den Einträgen und Bewertungen auf diesem Gerät
+// id|Mahlzeiten (0 Früh, 1 Mittag, 2 Abend, 3 Snack)|enthält|Name|Zutat:Gramm
+const TAG={f:'Fleisch',i:'Fisch',m:'Milchprodukte',e:'Eier',n:'Nüsse',h:'Hülsenfrüchte'};
+const DISH=`b1|0|m|Haferflocken mit Skyr und Beeren|Haferflocken:50+Skyr:150+Beeren:100+Milch 1,5 %:100
+b2|0|mn|Quark mit Apfel und Nüssen|Magerquark:200+Apfel:150+Nüsse:20
+b3|0|em|Rührei mit Vollkornbrot und Tomaten|Rührei:120+Vollkornbrot:100+Tomate:160
+b4|0|m|Vollkornbrot mit Hüttenkäse und Gurke|Vollkornbrot:100+Hüttenkäse:100+Gurke:100
+b5|0|n|Haferflocken mit Banane und Erdnussmus|Haferflocken:60+Haferdrink:200+Banane:120+Erdnussmus:15
+b6|0|em|Vollkornbrötchen mit Ei, Frischkäse und Paprika|Vollkornbrötchen:65+Ei, gekocht:55+Frischkäse:20+Paprika:75
+b7|0|mn|Joghurt mit Müsli und Orange|Naturjoghurt 1,5 %:200+Müsli, ungesüßt:50+Orange:150
+h1|12|h|Linsensuppe mit Vollkornbrot|Linsensuppe:400+Vollkornbrot:50
+h2|12|h|Chili mit Bohnen und Reis|Chili mit Bohnen und Mais:400+Reis, gekocht:120
+h3|12|f|Hähnchen-Gemüse-Pfanne mit Reis|Hähnchen-Gemüse-Pfanne mit Reis:450
+h4|12|i|Vollkornnudeln mit Tomatensoße und Thunfisch|Nudeln mit Tomatensoße und Thunfisch:400
+h5|12|m|Ofenkartoffeln mit Kräuterquark und Salat|Ofenkartoffeln:250+Kräuterquark:150+Blattsalat ohne Dressing:80
+h6|12|i|Lachs mit Brokkoli und Kartoffeln|Lachs, gegart:125+Brokkoli:200+Kartoffeln, gekocht:200
+h7|12|h|Kichererbsen-Gemüse-Pfanne mit Reis|Kichererbsen:150+Gemüsepfanne ohne Soße:250+Reis, gekocht:120+Rapsöl:10
+h8|12|h|Tofu-Gemüse-Pfanne mit Reis|Tofu, natur:120+Gemüsepfanne ohne Soße:250+Reis, gekocht:150+Rapsöl:10
+h9|12|m|Vollkornnudeln mit Brokkoli und Feta|Vollkornnudeln, gekocht:220+Brokkoli:200+Feta:50+Olivenöl:5
+h10|12|f|Putenschnitzel mit Kartoffeln und Gemüse|Putenschnitzel, natur:150+Kartoffeln, gekocht:200+Gemüsepfanne ohne Soße:200
+h11|12|em|Gemüseomelett mit Vollkornbrot|Omelett mit Gemüse:180+Vollkornbrot:50+Tomate:80
+h12|12|f|Großer Salat mit Hähnchen|Blattsalat ohne Dressing:100+Paprika:100+Tomate:120+Hähnchenbrust, gebraten:130+Olivenöl:10+Vollkornbrot:50
+h13|12|hm|Bohnen-Mais-Salat mit Feta|Kidneybohnen:125+Mais:70+Paprika:150+Feta:50+Olivenöl:10+Vollkornbrot:50
+h14|12|m|Brotzeit mit Käse und Rohkost|Vollkornbrot:100+Gouda:30+Hüttenkäse:100+Paprika:100+Gurke:100
+h15|12|f|Vollkornnudeln Bolognese mit Salat|Vollkornnudeln, gekocht:200+Bolognesesoße:150+Blattsalat ohne Dressing:80
+h16|12|f|Rindersteak mit Ofenkartoffeln und Salat|Rindersteak:150+Ofenkartoffeln:200+Blattsalat ohne Dressing:100
+s1|3|n|Apfel mit Nüssen|Apfel:150+Nüsse:20
+s2|3|m|Skyr mit Beeren|Skyr:150+Beeren:100
+s3|3|m|Karotte und Paprika mit Kräuterquark|Karotte:80+Paprika:100+Kräuterquark:80
+s4|3||Banane|Banane:120
+s5|3|m|Dunkle Schokolade mit Mandarinen|Dunkle Schokolade:20+Mandarine:120
+s6|3|m|Knäckebrot mit Hüttenkäse|Knäckebrot:24+Hüttenkäse:80
+s7|3|m|Joghurt mit Trauben|Naturjoghurt 1,5 %:150+Trauben:100`.split('\n').map(l=>{const[id,m,t,n,z]=l.split('|');return{id,m,t,n,z:z.split('+').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]})}});
+const SWEET=[[/chips|flips/i,'Chips',0],[/schoko|nougat/i,'Schokolade',1],[/fruchtgummi|gummib/i,'Gummibärchen',2],[/plätzchen|keks|kuchen|stollen/i,'Kekse',3],[/^cola|limo/i,'Cola oder Limo',4]];
+let rskip=0;
+// Verwandte Lebensmittel: so zählt „Hähnchen Brustfilet, gegrillt“ auch für andere Geflügelgerichte
+const FAM=[['Geflügel',/hähnchen|huhn|hühner(?!ei)|pute|geflügel/i],['Rindfleisch',/rind|steak|bologn|hackfleisch|burger/i],['Lachs',/lachs/i],['Thunfisch',/thunfisch/i],['anderen Fisch',/fisch|hering|forelle|kabeljau|makrele|garnele/i],['Nudeln',/nudel|teigwaren|spaghetti|lasagne|bologn/i],['Reis',/reis/i],['Kartoffeln',/kartoffel|pommes/i],['Linsen',/linse/i],['Bohnen',/bohne|chili/i],['Kichererbsen',/kichererbse|hummus|falafel/i],['Tofu',/tofu/i],['Eier',/hühnerei|rührei|omelett|spiegelei|^ei\b/i],['Quark und Joghurt',/quark|skyr|joghurt/i],['Käse',/käse(?!kuchen)|feta|gouda|mozzarella|camembert/i],['Brot',/brot|brötchen|toast/i],['Haferflocken und Müsli',/hafer ?flocken|müsli/i],['Äpfel',/^apfel\b|apfel roh/i],['Bananen',/banane/i],['Beeren',/beere/i],['Zitrusfrüchte',/orange|mandarine|clementine/i],['Nüsse',/nuss|nüsse|mandel|cashew/i],['Tomaten',/tomate/i],['Paprika',/paprika/i],['Brokkoli',/broccoli|brokkoli/i],['Salat',/salat/i],['Gemüsepfannen',/gemüsepfanne|gemüse-pfanne/i]];
+const fams=n=>FAM.filter(x=>x[1].test(n)).map(x=>x[0]),nice=n=>n.split(',')[0].replace(/ ohne (Soße|Dressing)$/,'');
+function taste(){db();const f=new Map,g=new Map;let n=0;const add=(name,w)=>{f.set(name,(f.get(name)||0)+w);for(const q of fams(name))g.set(q,(g.get(q)||0)+w)};
+  for(const k in days){const age=Math.round((dat(today)-dat(k))/864e5);if(age<0||age>120)continue;const seen=new Set;for(const x of days[k].eat||[]){n++;if(seen.has(x.n))continue;seen.add(x.n);add(x.n,.5**(age/21))}}
+  const v=conf.vote||{};for(const x of DISH)if(v[x.id])for(const[z]of x.z)add(z,v[x.id]>0?.8:-.4);return{f,g,n}}
+function recommend(meal){const T=taste(),v=conf.vote||{},no=conf.no||'',q=conf.kc,g=goalK(),full=[...Array(7)].map((_,i)=>plus(today,-i)).filter(k=>sumK(k,'k')>=1000),sat=x=>x<=0?Math.max(-1,x):x/(x+1.5);
+  const gap=NU.map(([n,,i,ref])=>{if(!q||full.length<2||n==='Jod'||n==='Vitamin D')return 0;const x=nut(full,i);return x.q<.75?0:Math.max(0,1-x.v/ref(q))});
+  const left=g?g.t-sumK(today,'k'):null;
+  return DISH.filter(d=>d.m.includes(meal)&&!(v[d.id]<0)&&![...d.t].some(t=>no.includes(t))).map(d=>{
+    const z=d.z.map(([n,w])=>({n,w,f:FD.find(y=>y.n===n)})),k=z.reduce((a,x)=>a+x.f.k*x.w/100,0),p=z.reduce((a,x)=>a+x.f.p*x.w/100,0),main=z.filter(x=>!/öl$/.test(x.n));
+    // Hauptzutat zählt doppelt; direkt gegessen wiegt mehr als nur verwandt
+    const like=main.map(x=>[x.n,T.f.get(x.n)||0]),fa=[...new Set(main.flatMap(x=>fams(x.n)))].map(q=>[q,T.g.get(q)||0]).sort((a,b)=>b[1]-a[1]);
+    const one=x=>{const q=fams(x.n).map(y=>sat((T.g.get(y)||0)/1.5)),o=sat(T.f.get(x.n)||0);return Math.max(o,q.length?.5*Math.max(...q)+.4*q.reduce((a,b)=>a+b,0)/q.length:o)};
+    const ts=main.reduce((a,x,i)=>a+one(x)*(i?1:2),0)/(main.length+1);
+    const has=NU.map(([n,,i,ref],j)=>{if(!gap[j])return[n,0,0];const m=z.reduce((a,x)=>a+(valuesOf(x.f.c)?.[i]||0)*x.w/100,0)/ref(q);return[n,m,gap[j]]}),ns=has.reduce((a,[,m,y])=>a+y*Math.min(1,m*2),0)/4;
+    let rec=0;for(let i=0;i<4;i++)if((day(plus(today,-i)).eat||[]).some(x=>x.r===d.id||(z.length===1&&x.n===z[0].n)))rec=Math.max(rec,[.9,.6,.3,.15][i]);
+    const fit=left===null||meal===3?0:meal===2?-Math.min(.5,Math.max(0,k-Math.max(left,350))/800):0;
+    const fav=like.filter(x=>x[1]>=1.2).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>nice(x[0])),kin=fa.filter(x=>x[1]>=1.2).slice(0,2).map(x=>x[0]),good=has.filter(([,m,y])=>y>.15&&m>=.15).sort((a,b)=>b[1]*b[2]-a[1]*a[2]).slice(0,2).map(x=>x[0]);
+    return{...d,k,p,z,fav,kin:fav.length?'':kin[0]||'',good,neu:(fa[0]?.[1]||0)<.6&&like.every(x=>x[1]<.3),s:1.7*ts+.5*ns+(v[d.id]>0?.5:0)-rec+fit}}).sort((a,b)=>b.s-a.s)}
+function drawR(){const meal=mealSel,all=recommend(meal),T=taste();let l=all.slice(rskip,rskip+3);if(!l.length&&all.length){rskip=0;l=all.slice(0,3)}
+  if(rskip===0&&T.n>=10&&all.length>4&&!l.some(x=>x.neu)){const x=all.slice(3).find(y=>y.neu);if(x)l[2]=x}
+  // höchstens zwei Vorschläge mit derselben Hauptzutat
+  if(rskip===0&&l.length===3){const h=x=>fams(x.z[0].n)[0]||x.id;if(h(l[0])===h(l[1])&&h(l[1])===h(l[2])){const y=all.slice(3).find(a=>h(a)!==h(l[0]));if(y)l[2]=y}}
+  $('rtitle').textContent=['Frühstück','Mittagessen','Abendessen','Snack'][meal]+' für dich';
+  const top=[...T.f].filter(([n,w])=>w>=1.2&&!SWEET.some(x=>x[0].test(n))).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>nice(x[0]));
+  $('rlearn').textContent=T.n<10?'Ich lerne deinen Geschmack noch kennen. Trag ein paar Tage dein Essen ein oder bewerte die Vorschläge.':top.length?'Das isst du gern: '+top.join(', ')+'.':'Gelernt aus deinen letzten Einträgen und Bewertungen.';
+  $('rlist').innerHTML=l.map(d=>{const why=[d.fav.length?'Du isst oft '+d.fav.join(' und '):d.kin?'Passt zu deiner Vorliebe für '+d.kin:'',(conf.vote||{})[d.id]>0?'Von dir gut bewertet':'',d.good.length?'Liefert dir '+d.good.join(' und '):'',d.neu&&T.n>=10?'Mal etwas Neues':''].filter(Boolean).slice(0,2).join('. ');
+    return `<div class="rec"><b>${d.n}</b>${why?`<p class="why">${esc(why)}.</p>`:''}<p class="mut">${d.z.map(x=>`${x.w} g ${nice(x.n)}`).join(', ')}. Etwa ${num(d.k)} kcal, ${num(d.p)} g Eiweiß</p><div class="act"><button id="ra-${d.id}" class="main" data-a="${d.id}">Eintragen</button><button id="ru-${d.id}" data-u="${d.id}" aria-pressed="${(conf.vote||{})[d.id]>0}">${(conf.vote||{})[d.id]>0?'Gemerkt':'Mag ich'}</button><button id="rd-${d.id}" data-d="${d.id}">Nichts für mich</button></div></div>`}).join('')||'<p>Mit deinen Ausschlüssen bleibt hier nichts übrig. Lockere sie unten ein wenig.</p>';
+  $('rmore').hidden=all.length<=3;$('rno').innerHTML=Object.entries(TAG).map(([t,n])=>`<button id="rn-${t}" data-t="${t}" aria-pressed="${(conf.no||'').includes(t)}">${n}</button>`).join('');$('rreset').hidden=!Object.keys(conf.vote||{}).length;
+  const cnt=SWEET.map(([re,n,i])=>[n,i,[...Array(14)].filter((_,a)=>(day(plus(today,-a)).eat||[]).some(x=>re.test(x.n))).length]).sort((a,b)=>b[2]-a[2])[0],sw=meal===3&&cnt[2]>=3;$('rswap').hidden=!sw;if(sw)$('rswap').textContent=`${cnt[0]} magst du offenbar gern. Zur Abwechslung: ${SWAP[cnt[1]][1]}.`;
+  $('recs').querySelectorAll('.act button,.chips button,#rreset').forEach(b=>{b.disabled=!ready})}
 let nview='tag';
 function drawN(){const a=[...Array(7)].map((_,i)=>plus(sel,-i)),full=a.filter(k=>k<=today&&sumK(k,'k')>=1000),wk=nview==='woche',ks=wk?full:[sel],q=conf.kc,fm=n=>n.toLocaleString('de-DE',{maximumFractionDigits:n<10?1:0});
   $('n-tag').setAttribute('aria-pressed',!wk);$('n-woche').setAttribute('aria-pressed',wk);
@@ -216,7 +286,7 @@ function drawK(){const on=!conf.koff;$('v-kal').hidden=!on;if(!on&&view==='kal')
   $('klist').innerHTML=MEAL.map((m,i)=>{const l=eat.filter(x=>x.m===i);return l.length?`<div class="mealg"><div class="row"><b>${m}</b><b>${num(l.reduce((a,x)=>a+x.k,0))} kcal</b></div>${l.map(x=>`<div class="row"><span>${esc(x.n)} <span class="mut">${num(x.g)} g, ${num(x.k)} kcal</span></span><button id="r-${esc(x.id)}" data-r="${esc(x.id)}" aria-label="${esc(x.n)} löschen">×</button></div>`).join('')}</div>`:''}).join('');
   $('kmeal').innerHTML=MEAL.map((m,i)=>`<button type="button" id="km-${i}" data-m="${i}" aria-pressed="${i===mealSel}">${m}</button>`).join('');
   $('recent').innerHTML=(recents().length?'<span class="mut" style="flex-basis:100%">Zuletzt gegessen</span>':'')+recents().map((x,i)=>`<button type="button" id="z-${i}" data-z="${i}">${esc(x.n)}</button>`).join('');
-  drawN();
+  drawN();drawR();
   $('gdel').hidden=!g;$('gres').innerHTML=g?`Dein Ziel: <b>etwa ${num(g.t)} kcal am Tag</b>. Dein Gewicht hältst du mit rund ${num(g.hold)} kcal.${g.why?' '+g.why:''} Das ist eine Schätzung, dein echter Bedarf kann einige Hundert kcal abweichen. Bewegung ist im Alltag schon eingerechnet.`:''}
 function draw(){
   const foc=document.activeElement?.id,d=day(sel),st=stats(),T=tar(sel),m=wm(sel),me=d.meals||0;
@@ -258,11 +328,16 @@ $('swaps').innerHTML=SWAP.map(([a,b])=>`<div class="sw"><b>${a}</b><span>${b}</s
 $('shop').addEventListener('change',e=>{const k=e.target.dataset.s;if(k&&ready){conf.shop={...conf.shop,[k]:e.target.checked};saveConf()}});
 $('shopx').onclick=()=>{if(ready){conf.shop={};saveConf()}};
 $('seg').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){view=v;drawK();$('v-'+v).focus({preventScroll:true})}});
+$('rlist').addEventListener('click',e=>{const q=e.target.closest('button')?.dataset;if(!q||!ready)return;const id=q.a||q.u||q.d;if(q.a){const d=DISH.find(x=>x.id===id),m=mealSel;edit(o=>{o.eat=[...(o.eat||[]),...d.z.map(([n,g],i)=>{const f=FD.find(y=>y.n===n);return{id:Date.now().toString(36)+i,m,n,c:f.c,g,k:Math.round(f.k*g/100),p:Math.round(f.p*g/10)/10,r:id}})]});$('kday').scrollIntoView({block:'center'});return}
+  conf.vote={...conf.vote,[id]:q.d?-1:(conf.vote||{})[id]>0?0:1};saveConf()});
+$('rmore').onclick=()=>{rskip+=3;drawR();$('rtitle').scrollIntoView({block:'start'})};
+$('rno').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(!t||!ready)return;const n=conf.no||'';conf.no=n.includes(t)?n.replace(t,''):n+t;rskip=0;saveConf()});
+$('rreset').onclick=()=>{conf.vote={};rskip=0;saveConf()};
 $('n-tag').onclick=()=>{nview='tag';drawN()};$('n-woche').onclick=()=>{nview='woche';drawN()};
 $('kprev').onclick=()=>{sel=plus(sel,-1);draw()};$('knext').onclick=()=>{if(sel<today)sel=plus(sel,1);draw()};
 $('kq').addEventListener('input',drawHits);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.c?byCode(b.dataset.c):pick(hits()[+b.dataset.i])});
 $('recent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(per(recents()[+b.dataset.z]))});
-$('kmeal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mealSel=+b.dataset.m;draw()}});
+$('kmeal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mealSel=+b.dataset.m;rskip=0;draw()}});
 $('pport').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('pg').value=b.dataset.g;calc()}});$('pg').addEventListener('input',calc);$('pno').onclick=unpick;
 $('padd').onclick=()=>{const g=grams();if(!cur||!g||!ready)return;const f=cur;edit(d=>{d.eat=[...(d.eat||[]),{id:Date.now().toString(36),m:mealSel,n:f.n,...(f.c?{c:f.c}:{}),g,k:Math.round(f.k*g/100),p:Math.round(f.p*g/10)/10}]});unpick();$('kday').scrollIntoView({block:'center'})};
 $('klist').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.r;if(x)edit(d=>{d.eat=d.eat.filter(y=>y.id!==x)})});
