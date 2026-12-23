@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="2"><meta name="ww-native" content="2">
+<meta name="ww-version" content="3"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch für gesündere Gewohnheiten: Man hakt täglich Gehen, Mahlzeiten, Getränke und Snack-Regeln ab und wandert damit auf einen verschneiten Gipfel. Mit Wochenübersicht, Serie, Abzeichen, 10-Minuten-Timer bei Snacklust, Essensvorschlägen und eigenen Zielen. Habit-Tracker mit Berglandschaft in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -105,9 +105,9 @@ async function push(id){ // ein Schreibvorgang je Dokument
 function edit(f){if(!ready)return;const d=JSON.parse(JSON.stringify(day(sel)));d.done=d.done||{};if(sel===today||!d.g)d.g=goalMin(sel);f(d);days[sel]=d;draw();push(sel)}
 function saveConf(){draw();push('settings')}
 
-function stats(){const ks=Object.keys(days).filter(k=>k<=today).sort();let p=0,min=0,w=0,kr=0,best=0,run=0,last='';
-  for(const k of ks){p+=pts(k);min+=wm(k);w+=days[k].w||0;kr+=days[k].done?.kraft?1:0;if(good(k)){run=last&&plus(last,1)===k?run+1:1;last=k;best=Math.max(best,run)}}
-  let s=0,k=good(today)?today:plus(today,-1);while(good(k)){s++;k=plus(k,-1)}return{p,min,w,kr,best,s}}
+function stats(){const ks=Object.keys(days).filter(k=>k<=today).sort();let p=0,min=0,w=0,kr=0,best=0,run=0,ms=0,last='';
+  for(const k of ks){p+=pts(k);min+=wm(k);ms=Math.max(ms,days[k].st||0);w+=days[k].w||0;kr+=days[k].done?.kraft?1:0;if(good(k)){run=last&&plus(last,1)===k?run+1:1;last=k;best=Math.max(best,run)}}
+  let s=0,k=good(today)?today:plus(today,-1);while(good(k)){s++;k=plus(k,-1)}return{p,min,w,kr,best,s,ms}}
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg>';
 const row=(g,d)=>`<div class="goal"><div><b>${esc(g.t)}</b><span class="mut">${esc(g.s||'')}</span></div><button id="t-${esc(g.id)}" data-t="${esc(g.id)}" class="tick ${d.done?.[g.id]?'on':''}" aria-pressed="${!!d.done?.[g.id]}" aria-label="${esc(g.t)}">${tick}</button></div>`;
 
@@ -132,7 +132,7 @@ function draw(){
   const p=pts(sel);$('daysum').textContent=p>=3?`${p} Punkte. Dieser Tag zählt für deine Serie.`:`${p} ${p===1?'Punkt':'Punkte'}. Ab 3 Punkten zählt der Tag für deine Serie, perfekt muss er nicht sein.`;
   let fo=FOOD[dat(sel).getDay()].slice();const md=sel.slice(5);if(sel==='2026-12-27')fo[1]='Reste vom Fest mit viel Gemüse';if(md==='12-24'||md==='12-31')fo[2]=FEST;if(md==='12-25'||md==='12-26')fo[1]=FEST;
   $('meals').innerHTML=['Frühstück','Mittagessen','Abendessen'].map((n,i)=>`<div><dt>${n}</dt><dd>${fo[i]}</dd></div>`).join('');
-  $('badges').innerHTML=[['Losgelaufen','Erster Punkt',st.p,1],['Dranbleiber','3 Tage in Folge',st.best,3],['Ganze Woche','7 Tage in Folge',st.best,7],['Warmgelaufen','100 Minuten gehen',st.min,100],['Weitwanderer','500 Minuten gehen',st.min,500],['Langer Atem','5-mal Snacklust abgewartet',st.w,5],['Kraftpaket','4-mal Kraftübungen',st.kr,4],['Gipfelstürmer','60 Punkte',st.p,60]].map(([n,t,v,z])=>`<div class="bd ${v>=z?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 54 16v28L30 58 6 44V16z"/><text x="30" y="36">${z}</text></svg><div><b>${n}</b><small>${t}<br>${v>=z?'Geschafft':`${v} von ${z}`}</small></div></div>`).join('');
+  $('badges').innerHTML=[['Losgelaufen','Erster Punkt',st.p,1],['Dranbleiber','3 Tage in Folge',st.best,3],['Ganze Woche','7 Tage in Folge',st.best,7],['Warmgelaufen','100 Minuten gehen',st.min,100],['Weitwanderer','500 Minuten gehen',st.min,500],['Langer Atem','5-mal Snacklust abgewartet',st.w,5],['Kraftpaket','4-mal Kraftübungen',st.kr,4],['Gipfelstürmer','60 Punkte',st.p,60],...(A||st.ms?[['Schrittmacher','10.000 Schritte an einem Tag',st.ms,10000]]:[])].map(([n,t,v,z])=>`<div class="bd ${v>=z?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 54 16v28L30 58 6 44V16z"/><text x="30" y="36">${z>=1e4?z/1e3+'k':z}</text></svg><div><b>${n}</b><small>${t}<br>${v>=z?'Geschafft':`${v.toLocaleString('de-DE')} von ${z.toLocaleString('de-DE')}`}</small></div></div>`).join('');
   $('tgt').textContent=goalMin(today)+' Minuten'+(conf.walk?'':' (nach Plan)');for(const i of['tm','tp','ta'])$(i).disabled=!ready;
   if(A){$('sgo').textContent=stepGoal().toLocaleString('de-DE');$('rems').textContent=conf.rem?'Täglich um '+conf.rem+' Uhr':'Aus';$('remoff').hidden=!conf.rem;$('fit').textContent=hc?'Jetzt abrufen':'Fitbit verbinden'}
   $('own').innerHTML=(conf.own||[]).map(g=>`<div><span>${esc(g.t)}</span><button id="x-${esc(g.id)}" data-x="${esc(g.id)}">Entfernen</button></div>`).join('');
