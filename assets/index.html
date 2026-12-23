@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="4"><meta name="ww-native" content="2">
+<meta name="ww-version" content="5"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <script>document.documentElement.dataset.theme=location.hash==='#dark'?'dark':'light'</script>
@@ -123,8 +123,16 @@ const wm=k=>(day(k).min||0)+(day(k).fm||0),stepGoal=()=>conf.steps||7000,SLEEP=4
 const pts=k=>{const d=day(k);return Object.values(d.done||{}).filter(Boolean).length+(wm(k)>=tar(k)?1:0)+((d.st||0)>=(d.sg||stepGoal())?1:0)+((d.sl||0)>=SLEEP?1:0)+((d.meals||0)>=3?1:0)};
 const good=k=>pts(k)>=3;
 
+// Lokaler Stand liegt doppelt vor (localStorage und IndexedDB), beim Laden gewinnt der neuere
+const idb=new Promise(ok=>{try{const q=indexedDB.open('winterweg',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=q.onblocked=()=>ok(null)}catch{ok(null)}setTimeout(ok,2500,null)});
+const readLs=()=>{try{return JSON.parse(localStorage.getItem('winterweg')||'null')}catch{return null}};
+const readDb=async()=>{const d=await idb;return d?new Promise(ok=>{setTimeout(ok,2500,null);try{const q=d.transaction('s').objectStore('s').get('stand');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch{ok(null)}}):null};
+async function loadLocal(){let a=readLs();const b=await readDb();if(!a&&!b){await new Promise(r=>setTimeout(r,500));a=readLs()}return !a?b:!b?a:(b.t||0)>(a.t||0)?b:a}
+let blank=false; // leer gestartet: vor dem ersten Speichern noch einmal nachsehen
+function saveLocal(){if(blank){blank=false;const x=readLs();if(x?.days){days={...x.days,...days};conf={...conf,...x.conf};draw()}}const o=JSON.parse(JSON.stringify({t:Date.now(),days,conf}));let ok=true;try{localStorage.setItem('winterweg',JSON.stringify(o))}catch{ok=false}
+  idb.then(d=>{if(!d)throw 0;d.transaction('s','readwrite').objectStore('s').put(o,'stand')}).catch(()=>{if(!ok)say('Hier kann nichts dauerhaft gespeichert werden.')})}
 async function push(id){ // ein Schreibvorgang je Dokument
-  if(local){try{localStorage.setItem('winterweg',JSON.stringify({days,conf}))}catch{say('Hier kann nichts dauerhaft gespeichert werden.')}return}
+  if(local)return saveLocal();
   dirty[id]=true;if(busy[id])return;busy[id]=true;
   try{while(dirty[id]){dirty[id]=false;await col.doc(id).set(JSON.parse(JSON.stringify(id==='settings'?conf:days[id])))}say('')}
   catch(e){say('Die letzte Änderung wurde nicht gespeichert. Prüf deine Verbindung und tippe noch einmal.')}
@@ -214,7 +222,7 @@ async function load(){
   let db=null,user=null;
   if(window.claude?.use)[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
   const id=db&&user?await user.id():null;
-  if(!id){local=true;try{const s=JSON.parse(localStorage.getItem('winterweg')||'null');if(s){days=s.days||{};conf={own:[],walk:0,steps:0,rem:'',...s.conf}}}catch{}ready=true;if(!A)say('Dein Stand wird gerade nur in diesem Browser gespeichert.');draw();if(A){if(conf.rem)$('remt').value=conf.rem;A.ready()}return}
+  if(!id){local=true;try{const s=await loadLocal();if(s){days=s.days||{};conf={own:[],walk:0,steps:0,rem:'',...s.conf}}}catch{}ready=true;blank=!Object.keys(days).length;if(!blank)saveLocal();if(!A)say('Dein Stand wird gerade nur in diesem Browser gespeichert.');draw();if(A){if(conf.rem)$('remt').value=conf.rem;A.ready()}return}
   col=db.collection('data/users/'+id);
   const slow=setTimeout(()=>{if(!ready)say('Das Laden dauert länger als sonst. Prüf deine Verbindung, die App versucht es weiter.')},10000);
   while(!ready){try{const s=await col.get();if(!s.metadata?.fromCache){take(s);ready=true;break}}catch{}await new Promise(r=>setTimeout(r,3000))}
