@@ -1,0 +1,2 @@
+package android.app;
+import android.content.Context;public class Notification{public static class Builder{public Builder(Context c,String ch){}public Builder setSmallIcon(int i){return null;}public Builder setColor(int i){return null;}public Builder setContentTitle(CharSequence s){return null;}public Builder setContentText(CharSequence s){return null;}public Builder setContentIntent(PendingIntent p){return null;}public Builder setAutoCancel(boolean b){return null;}public Notification build(){return null;}}}

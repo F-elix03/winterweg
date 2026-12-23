@@ -1,0 +1,2 @@
+package android.health.connect;
+import android.health.connect.datatypes.Record;import android.os.OutcomeReceiver;import java.util.concurrent.Executor;public class HealthConnectManager{public <T extends Record> void readRecords(ReadRecordsRequest<T> r,Executor e,OutcomeReceiver<ReadRecordsResponse<T>,HealthConnectException> c){}public <T> void aggregate(AggregateRecordsRequest<T> r,Executor e,OutcomeReceiver<AggregateRecordsResponse<T>,HealthConnectException> c){}}

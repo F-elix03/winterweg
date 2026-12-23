@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ww-version" content="2"><meta name="ww-native" content="2">
+<title>Mein Winterweg</title>
+<meta name="claude:search" content="Interaktive Ziele-App auf Deutsch für gesündere Gewohnheiten: Man hakt täglich Gehen, Mahlzeiten, Getränke und Snack-Regeln ab und wandert damit auf einen verschneiten Gipfel. Mit Wochenübersicht, Serie, Abzeichen, 10-Minuten-Timer bei Snacklust, Essensvorschlägen und eigenen Zielen. Habit-Tracker mit Berglandschaft in Pfirsich, Pflaume und Himbeere.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#241022);--ink:light-dark(#3a1236,#fdeee8);--mut:light-dark(#75506f,#d0aac6);--line:light-dark(#e6d3e0,#573350);--sky:light-dark(#ffc2a6,#5a2150);--soft:light-dark(#fff0e8,#351a32);--hit:light-dark(#c9184f,#ff7d9f);--on:light-dark(#fff,#2b0d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0}h2{font-size:26px;line-height:1.15;margin:0}p{margin:0}
+.band{padding:clamp(26px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+.main{background:var(--hit);border-color:var(--hit);color:var(--on)}.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sky)}header .in{padding:26px max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end;max-width:1180px}
+#scene{display:block;width:100%;height:clamp(270px,38vw,430px)}#scene text{font:700 23px Barlow,sans-serif;fill:#fff}
+#walker{transition:transform .8s}#msg{background:var(--hit);color:var(--on);padding:10px max(5vw,16px)}
+</style>
+<header><div class="in"><h1>Mein Winterweg</h1><p id="status" aria-live="polite"><b>Deine Punkte werden geladen …</b></p></div>
+<svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Verschneiter Berg mit Wanderweg vom Tal zum Gipfel">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="light-dark(#ff8f86,#a83a62)"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 0h1200v520H0z"/><circle cx="430" cy="130" r="52" fill="light-dark(#fff3dc,#ffd9c4)"/>
+<path fill="light-dark(#e8899a,#7c2f5c)" d="M0 330 130 220 230 290 370 170 520 310 690 200 860 300 1010 170 1200 310V520H0z"/>
+<path fill="#7b2f63" d="M150 520 480 300 560 330 770 88 900 235 960 220 1200 430V520z"/>
+<path fill="#5c1f4f" d="M770 88 900 235 960 220 1200 430V520H800L840 380 780 270z"/>
+<path fill="#fff" d="M770 88 672 201 708 192 726 222 758 186 780 226 802 190 834 204 852 181z"/><path fill="#ecc9d8" d="M770 88 852 181 834 204 802 190 780 226 776 150z"/>
+<path fill="#4a1a45" d="M0 430C200 370 380 410 560 440S960 400 1200 450V520H0z"/><path fill="#fff" d="M0 466c220-46 400-6 610 8s400-26 590 2v44H0z"/>
+<g fill="#2f0f2d"><path d="m140 380 34 92h-68zM210 400l28 74h-56zM1010 385l34 90h-68zM1090 400l28 74h-56zM950 420l22 56h-44z"/></g>
+<path id="trail" fill="none" stroke="#ffd9b8" stroke-width="7" stroke-dasharray="3 15" stroke-linecap="round" d="M330 478C420 440 560 470 600 415S500 350 570 325 760 330 740 265 690 215 770 92"/>
+<path id="gone" fill="none" stroke="#ff4f7f" stroke-width="8" stroke-linecap="round" d="M330 478C420 440 560 470 600 415S500 350 570 325 760 330 740 265 690 215 770 92"/>
+<g id="huts"></g>
+<g id="walker"><ellipse cx="0" cy="1" rx="17" ry="4" fill="#2f0f2d" opacity=".4"/><path d="m-3-20-7 20M3-20 9 0" stroke="#2f0f2d" stroke-width="6" stroke-linecap="round"/><rect x="-16" y="-44" width="11" height="21" rx="4" fill="#ffc83d"/><rect x="-9" y="-47" width="18" height="30" rx="7" fill="#e01e5a"/><circle cx="1" cy="-55" r="9" fill="#ffd9b8"/><path d="M-9-57a10 10 0 0 1 20 0z" fill="#fff"/><circle cx="1" cy="-69" r="4" fill="#fff"/><path d="m7-37 12 10 3 27" fill="none" stroke="#2f0f2d" stroke-width="3"/></g>
+</svg></header>
+<div id="msg" role="status" hidden></div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 26px}
+#week button{padding:8px 2px;display:grid;justify-items:center;line-height:1.25;font-weight:500}#week b{font-size:20px}#week small{font-size:13px}
+#week .ok{background:var(--soft);border-color:var(--hit)}#week [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:14px 0;border-top:2px solid var(--line)}
+.goal b{display:block;font-size:19px;line-height:1.3}.goal .mut{font-size:15px}.act{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.tick{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center}.tick svg{width:26px;opacity:0}.tick.on{background:var(--hit);border-color:var(--hit);color:var(--on)}.tick.on svg{opacity:1}
+.bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--hit);transition:width .4s}
+@media(max-width:560px){.wide{grid-template-columns:1fr}.wide .act{justify-content:start}}
+</style>
+<main><section class="band"><div class="in"><div class="top"><h2 id="dayname">Heute</h2><div class="act"><button id="prev" aria-label="Vorige Woche">Zurück</button><button id="now">Heute</button><button id="next" aria-label="Nächste Woche">Weiter</button></div></div>
+<div id="week"></div><div id="goals"></div><p id="daysum" class="mut" style="border-top:2px solid var(--line);padding-top:14px"></p></div></section>
+
+<style>#crave{background:#4a1a45;color:#fff}#crave .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center}#clock{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#crave button{background:#fff;border-color:#fff;color:#4a1a45}#crave p{margin-top:8px}#crave .act{justify-content:start;margin-top:14px}</style>
+<section id="crave" class="band"><div class="in"><div><h2>Gerade Lust auf einen Snack?</h2><p id="tip">Starte die 10 Minuten, trink ein Glas Wasser und geh ein paar Schritte. Danach entscheidest du in Ruhe.</p></div>
+<div><div id="clock">10:00</div><div class="act"><button id="go">10 Minuten starten</button><button id="stop" hidden>Abbrechen</button><button id="fin1" hidden>Lust ist weg</button><button id="fin2" hidden>Ich habe Hunger</button></div></div></div></section>
+
+<style>#food{background:var(--soft)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:18px 0 0}dt{color:var(--mut)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}</style>
+<section id="food" class="band"><div class="in"><h2>Essensvorschlag für diesen Tag</h2><dl id="meals"></dl></div></section>
+
+<style>#badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px 28px;margin-top:20px}.bd{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center}.bd svg{width:58px}.bd b{display:block;line-height:1.2}.bd small{font-size:14px;color:var(--mut)}.bd path{fill:var(--line)}.bd.on path{fill:var(--hit)}.bd text{font:700 17px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}.bd.on text{fill:var(--on)}</style>
+<section class="band"><div class="in"><h2>Abzeichen</h2><div id="badges"></div></div></section>
+
+<style>#set{border-top:2px solid var(--line)}#set form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#set input{flex:1 1 220px;min-height:44px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px}#own div,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}</style>
+<section id="set" class="band"><div class="in"><h2>Ziele anpassen</h2>
+<div class="row"><span>Gehen pro Tag: <b id="tgt"></b></span><span class="act"><button id="tm" aria-label="Gehziel 5 Minuten senken">−5</button><button id="tp" aria-label="Gehziel 5 Minuten erhöhen">+5</button><button id="ta">Nach Plan</button></span></div>
+<p class="mut">Nach Plan heißt: 20 Minuten bis 27.12., 40 Minuten bis 3.1., danach 45 Minuten.</p>
+<div id="own"></div><form id="add"><input id="newgoal" maxlength="60" placeholder="Eigenes Ziel, z. B. vor 23 Uhr ins Bett" aria-label="Eigenes Ziel"><button class="main">Hinzufügen</button></form>
+<p class="mut" style="margin-top:20px">Bei Schmerzen, Schwindel oder Krankheit pausierst du. Punkte verlierst du dadurch nie.</p></div></section>
+<section id="phone" class="band" style="background:var(--soft)" hidden><div class="in"><h2>Handy und Fitbit</h2>
+<div class="row" style="margin-top:12px"><span><b>Fitbit über Health Connect</b><br><span id="fits" class="mut" aria-live="polite">Noch nicht verbunden.</span></span><span class="act"><button id="fit" class="main">Fitbit verbinden</button><button id="fset">Freigaben</button></span></div>
+<div class="row"><span>Schrittziel: <b id="sgo"></b></span><span class="act"><button id="sm" aria-label="Schrittziel um 500 senken">−500</button><button id="sp" aria-label="Schrittziel um 500 erhöhen">+500</button></span></div>
+<div class="row"><span><b>Tägliche Erinnerung</b><br><span id="rems" class="mut">Aus</span></span><span class="act"><input id="remt" type="time" value="19:30" aria-label="Uhrzeit der Erinnerung" style="min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px"><button id="remon">Speichern</button><button id="remoff" hidden>Aus</button></span></div>
+<p id="ver" class="mut" style="font-size:14px;margin-top:10px"></p></div></section></main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dat=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)},plus=(k,n)=>{const d=dat(k);d.setDate(d.getDate()+n);return key(d)};
+const TOP=60,STOPS=[[15,'Hütte'],[35,'Sattel'],[60,'Gipfel']];
+const A=window.WinterwegApp||null;let hc=false;
+const BASE=[{id:'pc',t:'Nicht am PC gegessen',s:'Snacks nur in der Küche oder am Tisch'},{id:'bowl',t:'Höchstens ein Snack, aus der Schale',s:'Such dir etwas aus, worauf du wirklich Lust hast'},{id:'drink',t:'Keine süßen Getränke',s:'Wasser, Tee oder Kaffee ohne Zucker'}];
+const BON={id:'kraft',t:'Bonus: Kraftübungen'};
+const FOOD=[['Rührei, Vollkornbrot, Tomaten','Ofengemüse mit Kräuterquark','Linsensuppe (doppelte Menge)'],['Haferflocken, Skyr, Beeren','Linsensuppe','Hähnchen-Gemüse-Pfanne mit Reis (doppelte Menge)'],['Quark, Apfel, Nüsse','Hähnchen-Gemüse-Pfanne','Vollkornbrot, Hüttenkäse, Rohkost'],['Haferflocken, Skyr, Beeren','Ofenkartoffeln, Kräuterquark, Salat','Chili mit Bohnen und Mais (doppelte Menge)'],['Rührei, Vollkornbrot, Tomaten','Chili mit Bohnen und Mais','Vollkornbrot, Hüttenkäse, Rohkost'],['Haferflocken, Skyr, Beeren','Gemüseomelett mit Brot','Vollkornnudeln, Tomatensoße, Thunfisch (doppelte Menge)'],['Quark, Apfel, Nüsse','Vollkornnudeln, Tomatensoße, Thunfisch','Ofenlachs, Brokkoli, Kartoffeln']];
+const FEST='Festessen, ganz normal genießen';
+let days={},conf={own:[],walk:0,steps:0,rem:''},today=key(new Date()),sel=today,ready=false,col=null,local=false;
+const busy={},dirty={};
+const say=t=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+const plan=k=>k<='2026-12-27'?20:k<='2027-01-03'?40:45,goalMin=k=>conf.walk||plan(k);
+const day=k=>days[k]||{},tar=k=>day(k).g||goalMin(k);
+const wm=k=>(day(k).min||0)+(day(k).fm||0),stepGoal=()=>conf.steps||7000,SLEEP=420; // fm, st, sl: Werte vom Fitbit
+const pts=k=>{const d=day(k);return Object.values(d.done||{}).filter(Boolean).length+(wm(k)>=tar(k)?1:0)+((d.st||0)>=(d.sg||stepGoal())?1:0)+((d.sl||0)>=SLEEP?1:0)+((d.meals||0)>=3?1:0)};
+const good=k=>pts(k)>=3;
+
+async function push(id){ // ein Schreibvorgang je Dokument
+  if(local){try{localStorage.setItem('winterweg',JSON.stringify({days,conf}))}catch{say('Hier kann nichts dauerhaft gespeichert werden.')}return}
+  dirty[id]=true;if(busy[id])return;busy[id]=true;
+  try{while(dirty[id]){dirty[id]=false;await col.doc(id).set(JSON.parse(JSON.stringify(id==='settings'?conf:days[id])))}say('')}
+  catch(e){say('Die letzte Änderung wurde nicht gespeichert. Prüf deine Verbindung und tippe noch einmal.')}
+  busy[id]=false}
+function edit(f){if(!ready)return;const d=JSON.parse(JSON.stringify(day(sel)));d.done=d.done||{};if(sel===today||!d.g)d.g=goalMin(sel);f(d);days[sel]=d;draw();push(sel)}
+function saveConf(){draw();push('settings')}
+
+function stats(){const ks=Object.keys(days).filter(k=>k<=today).sort();let p=0,min=0,w=0,kr=0,best=0,run=0,last='';
+  for(const k of ks){p+=pts(k);min+=wm(k);w+=days[k].w||0;kr+=days[k].done?.kraft?1:0;if(good(k)){run=last&&plus(last,1)===k?run+1:1;last=k;best=Math.max(best,run)}}
+  let s=0,k=good(today)?today:plus(today,-1);while(good(k)){s++;k=plus(k,-1)}return{p,min,w,kr,best,s}}
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg>';
+const row=(g,d)=>`<div class="goal"><div><b>${esc(g.t)}</b><span class="mut">${esc(g.s||'')}</span></div><button id="t-${esc(g.id)}" data-t="${esc(g.id)}" class="tick ${d.done?.[g.id]?'on':''}" aria-pressed="${!!d.done?.[g.id]}" aria-label="${esc(g.t)}">${tick}</button></div>`;
+
+const meter=(t,u,q)=>`<div class="goal"><div><b>${t}</b><span class="mut">${u}</span></div><span class="tick ${q>=1?'on':''}" style="border:2px solid ${q>=1?'var(--hit)':'var(--line)'}">${tick}</span><div class="bar"><i style="width:${Math.min(100,q*100)}%"></i></div></div>`;
+function draw(){
+  const foc=document.activeElement?.id,d=day(sel),st=stats(),T=tar(sel),m=wm(sel),me=d.meals||0;
+  const nx=STOPS.find(s=>s[0]>st.p);
+  $('status').innerHTML=ready?`<b>${st.p} ${st.p===1?'Punkt':'Punkte'}</b>, ${nx?`noch ${nx[0]-st.p} bis ${{Hütte:'zur Hütte',Sattel:'zum Sattel',Gipfel:'zum Gipfel'}[nx[1]]}`:'du bist oben!'}<br>Serie: ${st.s} ${st.s===1?'Tag':'Tage'}`:'<b>Deine Punkte werden geladen …</b>';
+  const tr=$('trail'),L=tr.getTotalLength(),f=Math.min(1,st.p/TOP),pt=tr.getPointAtLength(L*f);
+  $('walker').style.transform=`translate(${pt.x}px,${pt.y}px)`;$('gone').style.strokeDasharray=`${L*f} ${L+20}`;$('gone').style.opacity=f?1:0;
+  $('huts').innerHTML=STOPS.map(([n,t])=>{const q=tr.getPointAtLength(L*n/TOP),on=st.p>=n;return `<circle cx="${q.x}" cy="${q.y}" r="10" fill="${on?'#ff4f7f':'#fff'}" stroke="#2f0f2d" stroke-width="4"/><text x="${q.x+20}" y="${q.y+(n===TOP?-4:8)}" stroke="#4a1a45" stroke-width="5" paint-order="stroke">${t}, ${n}</text>`}).join('');
+  const mon=plus(sel,-((dat(sel).getDay()+6)%7));
+  $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const k=plus(mon,i),x=dat(k);return `<button id="d-${k}" data-d="${k}" class="${good(k)?'ok':''}" aria-pressed="${k===sel}" ${k>today?'disabled':''} aria-label="${x.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}, ${pts(k)} Punkte"><small>${x.toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${x.getDate()}.</b><small>${k>today?'–':pts(k)+' P.'}</small></button>`}).join('');
+  $('next').disabled=plus(mon,7)>today;
+  $('dayname').textContent=(sel===today?'Heute, ':'')+dat(sel).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  const kw=[0,1,2,3,4,5,6].filter(i=>day(plus(mon,i)).done?.kraft).length;
+  $('goals').innerHTML=`<div class="goal wide"><div><b>${T} Minuten gehen</b><span class="mut">${m} Minuten geschafft${d.fm?`, davon ${d.fm} vom Fitbit. Trag nur nach, was dort fehlt`:', auf dem Walkingpad oder draußen'}</span></div><div class="act"><button id="m-5" data-m="-5" ${d.min?'':'disabled'} aria-label="5 Minuten abziehen">−5</button><button id="m5" data-m="5">+5</button><button id="m10" data-m="10">+10</button><button id="m20" data-m="20" class="main">+20</button></div><div class="bar"><i style="width:${Math.min(100,m/T*100)}%"></i></div></div>
+  <div class="goal wide"><div><b>3 Mahlzeiten mit Gemüse oder Obst</b><span class="mut">${me} von 3, dazu jeweils etwas mit Eiweiß</span></div><div class="act">${[1,2,3].map(n=>`<button id="e${n}" data-e="${n}" class="tick ${me>=n?'on':''}" aria-pressed="${me>=n}" aria-label="Mahlzeit ${n}">${tick}</button>`).join('')}</div></div>`
+  +(hc||d.st?meter(`${(d.sg||stepGoal()).toLocaleString('de-DE')} Schritte`,`${(d.st||0).toLocaleString('de-DE')} vom Fitbit`,(d.st||0)/(d.sg||stepGoal())):'')+(hc||d.sl?meter('7 Stunden schlafen',d.sl?`${Math.floor(d.sl/60)} Std. ${d.sl%60} Min. vom Fitbit`:'Noch kein Schlaf vom Fitbit übertragen',(d.sl||0)/SLEEP):'')
+  +BASE.concat(conf.own||[]).map(g=>row(g,d)).join('')+row({...BON,s:`3 Runden: 10 Kniebeugen, 8 Liegestütze, 30 Sekunden Plank. Diese Woche ${kw} von 2`},d);
+  $('goals').querySelectorAll('button').forEach(b=>{if(!ready)b.disabled=true});
+  const p=pts(sel);$('daysum').textContent=p>=3?`${p} Punkte. Dieser Tag zählt für deine Serie.`:`${p} ${p===1?'Punkt':'Punkte'}. Ab 3 Punkten zählt der Tag für deine Serie, perfekt muss er nicht sein.`;
+  let fo=FOOD[dat(sel).getDay()].slice();const md=sel.slice(5);if(sel==='2026-12-27')fo[1]='Reste vom Fest mit viel Gemüse';if(md==='12-24'||md==='12-31')fo[2]=FEST;if(md==='12-25'||md==='12-26')fo[1]=FEST;
+  $('meals').innerHTML=['Frühstück','Mittagessen','Abendessen'].map((n,i)=>`<div><dt>${n}</dt><dd>${fo[i]}</dd></div>`).join('');
+  $('badges').innerHTML=[['Losgelaufen','Erster Punkt',st.p,1],['Dranbleiber','3 Tage in Folge',st.best,3],['Ganze Woche','7 Tage in Folge',st.best,7],['Warmgelaufen','100 Minuten gehen',st.min,100],['Weitwanderer','500 Minuten gehen',st.min,500],['Langer Atem','5-mal Snacklust abgewartet',st.w,5],['Kraftpaket','4-mal Kraftübungen',st.kr,4],['Gipfelstürmer','60 Punkte',st.p,60]].map(([n,t,v,z])=>`<div class="bd ${v>=z?'on':''}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 2 54 16v28L30 58 6 44V16z"/><text x="30" y="36">${z}</text></svg><div><b>${n}</b><small>${t}<br>${v>=z?'Geschafft':`${v} von ${z}`}</small></div></div>`).join('');
+  $('tgt').textContent=goalMin(today)+' Minuten'+(conf.walk?'':' (nach Plan)');for(const i of['tm','tp','ta'])$(i).disabled=!ready;
+  if(A){$('sgo').textContent=stepGoal().toLocaleString('de-DE');$('rems').textContent=conf.rem?'Täglich um '+conf.rem+' Uhr':'Aus';$('remoff').hidden=!conf.rem;$('fit').textContent=hc?'Jetzt abrufen':'Fitbit verbinden'}
+  $('own').innerHTML=(conf.own||[]).map(g=>`<div><span>${esc(g.t)}</span><button id="x-${esc(g.id)}" data-x="${esc(g.id)}">Entfernen</button></div>`).join('');
+  if(foc&&document.activeElement?.id!==foc)$(foc)?.focus({preventScroll:true})}
+
+$('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;edit(d=>{if(s.t)d.done[s.t]=!d.done[s.t];if(s.m)d.min=Math.max(0,Math.min(600,(d.min||0)+ +s.m));if(s.e)d.meals=(d.meals||0)>=+s.e?+s.e-1:+s.e})});
+$('week').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.d;draw()}});
+$('prev').onclick=()=>{sel=plus(sel,-7);draw()};$('next').onclick=()=>{sel=plus(sel,7);if(sel>today)sel=today;draw()};$('now').onclick=()=>{sel=today;draw()};
+const setWalk=n=>{conf.walk=n;const d=days[today];if(d){days[today]={...d,g:goalMin(today)};push(today)}saveConf()};
+$('tm').onclick=()=>setWalk(Math.max(5,goalMin(today)-5));$('tp').onclick=()=>setWalk(Math.min(120,goalMin(today)+5));$('ta').onclick=()=>setWalk(0);
+$('add').onsubmit=e=>{e.preventDefault();const t=$('newgoal').value.trim();if(!t||!ready)return;conf.own=[...(conf.own||[]),{id:'o'+Date.now(),t}];$('newgoal').value='';saveConf()};
+$('own').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.x;if(x&&ready){conf.own=conf.own.filter(g=>g.id!==x);saveConf()}});
+
+// Handy-Funktionen: nur in der Android-App vorhanden
+if(A){$('phone').hidden=false;$('ver').textContent='Inhalt Version '+document.querySelector('[name=ww-version]').content+', App-Version '+A.appVersion();
+  $('fit').onclick=()=>{hs('Verbindung wird geprüft …');A.connectHealth()};$('fset').onclick=()=>A.openHealthSettings();
+  $('remon').onclick=()=>{conf.rem=$('remt').value||'19:30';A.setReminder(conf.rem);saveConf()};$('remoff').onclick=()=>{conf.rem='';A.setReminder('');saveConf()};
+  const st=n=>{conf.steps=Math.max(1000,Math.min(30000,stepGoal()+n));if(days[today]){days[today]={...days[today],sg:conf.steps};push(today)}saveConf()};$('sm').onclick=()=>st(-500);$('sp').onclick=()=>st(500)}
+const hs=t=>$('fits').textContent=t;
+window.wwHealth=j=>{if(j.state!=='ok'){hc=false;hs({none:'Dafür braucht dein Handy Android 14 oder neuer.',denied:'Noch nicht verbunden.',error:'Health Connect meldet einen Fehler: '+(j.msg||'unbekannt')}[j.state]||'Noch nicht verbunden.');return draw()}
+  hc=true;let any=false;for(const k in j.days){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const v=j.days[k],o=day(k),n={...o};if(v.walk>0)n.fm=v.walk;if(v.steps>0){n.st=v.steps;n.sg=k===today||!o.sg?stepGoal():o.sg}if(v.sleep>0)n.sl=v.sleep;
+    if(v.walk||v.steps||v.sleep)any=true;if(JSON.stringify(n)!==JSON.stringify(o)){if(!n.g)n.g=goalMin(k);days[k]=n;push(k)}}
+  const miss=(j.missing||[]).join(', ');hs((any?'Verbunden, zuletzt abgerufen um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'.':'Verbunden, aber es kommen noch keine Daten an. Aktiviere in Google Health unter „Verbindungen“ die Übertragung an Health Connect.')+(miss?' Nicht freigegeben: '+miss+'.':''));draw()};
+let touched=false;addEventListener('pointerdown',()=>touched=true,true);
+window.wwUpdate=()=>{if(!touched)A.applyUpdate();else say('Eine neue Version ist geladen. Sie erscheint, sobald du die App das nächste Mal öffnest.')};
+window.wwNative=()=>say('Für neue Handyfunktionen brauchst du eine neue APK. Frag im Chat danach.');
+
+let end=0;try{end=+localStorage.getItem('ww-end')||0}catch{}
+const setEnd=n=>{end=n;try{localStorage.setItem('ww-end',n)}catch{}A?.setTimer(String(n));clock()};
+const TIP=$('tip').textContent;
+function clock(){const r=Math.max(0,Math.ceil((end-Date.now())/1000)),over=end&&!r;$('clock').textContent=end?Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'10:00';$('go').hidden=!!end;$('stop').hidden=!end||over;$('fin1').hidden=$('fin2').hidden=!over;
+  if(end){const t=over?'Zehn Minuten geschafft. Wie fühlt es sich jetzt an?':'Trink ein Glas Wasser, mach 10 Kniebeugen oder geh ein paar Minuten auf dem Walkingpad.';if($('tip').textContent!==t)$('tip').textContent=t}}
+$('go').onclick=()=>setEnd(Date.now()+6e5);$('stop').onclick=()=>{setEnd(0);$('tip').textContent=TIP};
+const fin=t=>{if(!ready)return;sel=today;edit(d=>{d.w=(d.w||0)+1});setEnd(0);$('tip').textContent=t};
+$('fin1').onclick=()=>fin('Stark, das war Langeweile und kein Hunger.');$('fin2').onclick=()=>fin('Dann iss etwas Richtiges, in Ruhe am Tisch. Auch das zählt als abgewartet.');
+setInterval(()=>{if(end)clock();const n=key(new Date());if(n!==today){if(sel===today)sel=n;today=n;draw()}},1000);
+
+function take(snap){for(const x of snap.docs){if(busy[x.id])continue;const v=JSON.parse(JSON.stringify(x.data()));if(x.id==='settings')conf={own:[],walk:0,steps:0,rem:'',...v};else if(/^\d{4}-\d\d-\d\d$/.test(x.id))days[x.id]=v}}
+async function load(){
+  let db=null,user=null;
+  if(window.claude?.use)[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const id=db&&user?await user.id():null;
+  if(!id){local=true;try{const s=JSON.parse(localStorage.getItem('winterweg')||'null');if(s){days=s.days||{};conf={own:[],walk:0,steps:0,rem:'',...s.conf}}}catch{}ready=true;if(!A)say('Dein Stand wird gerade nur in diesem Browser gespeichert.');draw();if(A){if(conf.rem)$('remt').value=conf.rem;A.ready()}return}
+  col=db.collection('data/users/'+id);
+  const slow=setTimeout(()=>{if(!ready)say('Das Laden dauert länger als sonst. Prüf deine Verbindung, die App versucht es weiter.')},10000);
+  while(!ready){try{const s=await col.get();if(!s.metadata?.fromCache){take(s);ready=true;break}}catch{}await new Promise(r=>setTimeout(r,3000))}
+  clearTimeout(slow);say('');draw();
+  col.onSnapshot(s=>{take(s);draw()},()=>say('Die Verbindung ist unterbrochen. Lade die Seite neu, um den neuesten Stand zu sehen.'))}
+const boot=s=>{if(s?.sel&&s.sel<=today)sel=s.sel;if(s?.txt)$('newgoal').value=s.txt;draw();clock();load().catch(()=>say('Dein Stand konnte nicht geladen werden. Lade die Seite neu.'))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sel:sel===today?'':sel,txt:$('newgoal').value}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>

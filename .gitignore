@@ -1,0 +1,4 @@
+winterweg.keystore
+*.apk
+build/
+*.idsig
