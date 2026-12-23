@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="10"><meta name="ww-native" content="2">
+<meta name="ww-version" content="11"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt einen Kalorien- und Nährstofftracker, Rezepte, Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -105,7 +105,11 @@ summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:fl
 <label style="display:block;margin-top:12px">Name<input id="en" class="f" maxlength="60"></label><p style="margin-top:12px">Passt zu</p><div id="em" class="chips" style="margin-top:4px"></div>
 <label style="display:block;margin-top:12px">Zutaten reichen für so viele Portionen<input id="ep" class="f" type="number" inputmode="numeric" min="1" max="12" value="1"></label>
 <label style="display:block;margin-top:12px">Zutat hinzufügen<input id="ez" class="f" type="search" autocomplete="off" placeholder="Suchen, z. B. Kartoffeln"></label><div id="ehits"></div><div id="ezl" style="margin-top:8px"></div><p id="esum" style="font-weight:700;margin-top:8px"></p>
-<label style="display:block;margin-top:12px">Zubereitung oder Notiz (optional)<textarea id="ea" class="f" rows="4" maxlength="2000"></textarea></label><p id="emsg" role="status" class="why" style="margin-top:8px"></p><div class="act" style="justify-content:start;margin-top:8px"><button id="esave" class="main">Speichern</button><button id="ecancel">Verwerfen</button></div></details></div></section></div>
+<label style="display:block;margin-top:12px">Zubereitung oder Notiz (optional)<textarea id="ea" class="f" rows="4" maxlength="2000"></textarea></label><p id="emsg" role="status" class="why" style="margin-top:8px"></p><div class="act" style="justify-content:start;margin-top:8px"><button id="esave" class="main">Speichern</button><button id="ecancel">Verwerfen</button></div></details></div></section>
+<section class="band"><div class="in"><h2>Rezepte nach deinem Geschmack</h2><p style="margin-top:6px">Kopier dein Geschmacksprofil und füg es im Chat mit Claude ein. Dann passen neue Rezepte besser zu dir.</p>
+<textarea id="prof" class="f" rows="9" readonly aria-label="Dein Geschmacksprofil" style="margin-top:12px;font-size:16px;line-height:1.4"></textarea>
+<div class="act" style="justify-content:start;margin-top:10px"><button id="pcopy" class="main">Profil kopieren</button></div><p id="pmsg" role="status" class="why" style="margin-top:8px"></p>
+<p class="mut" style="font-size:15px;margin-top:8px">Enthalten ist nur, was oben steht. Gewicht, Alter, Kalorien und Fitbit-Daten sind nicht dabei.</p></div></section></div>
 <div id="plan">
 <style>#food{background:var(--soft)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:18px 0 0}dt{color:var(--mut)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}</style>
 <section id="food" class="band"><div class="in"><h2><span id="fday"></span></h2><dl id="meals"></dl></div></section>
@@ -292,6 +296,13 @@ function drawRz(){if(view!=='rez')return;const q=norm($('rq').value.trim()),v=co
   const l=ALL().filter(d=>d.rz&&(rf==='own'?d.own:rf==='like'?v[d.id]>0:rf===''||[...rf].some(c=>d.m.includes(c)))&&(d.id===ropen||d.own||(!(v[d.id]<0)&&![...d.t].some(t=>no.includes(t))))&&(!q||norm(d.n+' '+d.z.map(x=>x.n).join(' ')).includes(q))).sort((a,b)=>(b.own||0)-(a.own||0)||((b.d||'')>(a.d||'')?1:(b.d||'')<(a.d||'')?-1:0));
   $('rzl').innerHTML=l.map(d=>{const o=d.id===ropen,h=o?rpo:1;return `<details class="rz" id="z-${d.id}" data-z="${d.id}" ${o?'open':''}><summary><span>${esc(d.n)}${d.d&&d.d>=since&&d.d>'2026-12-23'?'<span class="new">Neu</span>':''}<small>${d.min?d.min+' Minuten, ':''}etwa ${num(kOf(d))} kcal und ${num(pOf(d))} g Eiweiß${d.own?', eigenes Gericht':''}</small></span></summary>${o?`<div class="row"><b>Für ${h} ${h===1?'Portion':'Portionen'}</b><span class="act" style="margin:0"><button id="zp-" data-h="-1" ${h<2?'disabled':''} aria-label="Eine Portion weniger">−</button><button id="zp+" data-h="1" ${h>7?'disabled':''} aria-label="Eine Portion mehr">+</button></span></div><ul>${d.z.map(x=>`<li>${num(x.w*h)} g ${esc(x.n)}</li>`).join('')}</ul>${d.a?.length?`<ol>${d.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}<div class="act"><button id="ze" class="main" data-act="eat">1 Portion eintragen</button><button id="zs" data-act="shop">Auf die Einkaufsliste</button><button id="zl" data-act="like" aria-pressed="${v[d.id]>0}">${v[d.id]>0?'Gemerkt':'Mag ich'}</button>${d.own?'<button id="zb" data-act="edit">Bearbeiten</button><button id="zd" data-act="del">Löschen</button>':'<button id="zn" data-act="no">Nichts für mich</button>'}</div>`:''}</details>`}).join('')||`<p>${rf==='own'?'Du hast noch kein eigenes Gericht. Leg unten eins an.':'Nichts gefunden.'}</p>`;
   $('rzl').querySelectorAll('.act button').forEach(b=>{if(!ready)b.disabled=true})}
+// ---- Geschmacksprofil zum Kopieren: nur Lebensmittel, Bewertungen und Ausschlüsse
+function profile(){const T=taste(),v=conf.vote||{},A0=ALL(),nm=id=>A0.find(d=>d.id===id)?.n,by=x=>Object.keys(v).filter(k=>x>0?v[k]>0:v[k]<0).map(nm).filter(Boolean).slice(0,25),L=(t,l)=>l.length?t+': '+l.join(', '):'';
+  const top=[...T.f].filter(([n,w])=>w>=.8&&!SWEET.some(x=>x[0].test(n))).sort((a,b)=>b[1]-a[1]).slice(0,15).map(x=>nice(x[0])),fam=[...T.g].filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+  const sw=SWEET.filter(([re])=>[...Array(14)].filter((_,a)=>(day(plus(today,-a)).eat||[]).some(x=>re.test(x.n))).length>=2).map(x=>x[1]),own=(conf.rec||[]).slice(0,15).map(x=>x.n);
+  const l=[L('Esse ich oft',[...new Set(top)]),L('Beliebte Gruppen',fam),L('Mag ich',by(1)),L('Nichts für mich',by(-1)),L('Nicht vorschlagen',Object.entries(TAG).filter(([t])=>(conf.no||'').includes(t)).map(x=>x[1])),L('Eigene Gerichte',own),L('Snacke ich gern',sw)].filter(Boolean);
+  return l.length?'Mein Geschmacksprofil aus Winterweg ('+dat(today).toLocaleDateString('de-DE')+', '+T.n+' Einträge)\n'+l.join('\n'):''}
+function drawP(){if(view!=='rez')return;const t=profile();$('prof').value=t||'Noch leer. Trag ein paar Mahlzeiten ein oder bewerte Rezepte mit „Mag ich“ und „Nichts für mich“.';$('pcopy').disabled=!t}
 // ---- Editor für eigene Gerichte
 let E={id:'',m:'12',z:[]};
 function edit0(d){view='rez';drawK();E={id:d.id,m:d.m,z:d.z.map(x=>({...x}))};$('en').value=d.n;$('ep').value=d.po||1;$('ea').value=d.a||'';$('emsg').textContent='';$('ed').open=true;drawE();$('ed').scrollIntoView({block:'start'})}
@@ -318,7 +329,7 @@ function drawK(){const on=!conf.koff;$('v-kal').hidden=!on;if(!on&&view==='kal')
   $('klist').innerHTML=MEAL.map((m,i)=>{const l=eat.filter(x=>x.m===i);return l.length?`<div class="mealg"><div class="row"><b>${m}</b><b>${num(l.reduce((a,x)=>a+x.k,0))} kcal</b></div>${l.map(x=>`<div class="row"><span>${esc(x.n)} <span class="mut">${num(x.g)} g, ${num(x.k)} kcal</span></span><button id="r-${esc(x.id)}" data-r="${esc(x.id)}" aria-label="${esc(x.n)} löschen">×</button></div>`).join('')}${l.length>1&&!l.every(x=>x.r)?`<button id="mk-${i}" data-mk="${i}" style="padding:4px 12px;margin-top:4px">Als Gericht speichern</button>`:''}</div>`:''}).join('');
   $('kmeal').innerHTML=MEAL.map((m,i)=>`<button type="button" id="km-${i}" data-m="${i}" aria-pressed="${i===mealSel}">${m}</button>`).join('');
   $('recent').innerHTML=(recents().length?'<span class="mut" style="flex-basis:100%">Zuletzt gegessen</span>':'')+recents().map((x,i)=>`<button type="button" id="z-${i}" data-z="${i}">${esc(x.n)}</button>`).join('');
-  drawRz();drawX();drawN();drawR();
+  drawRz();drawP();drawX();drawN();drawR();
   $('gdel').hidden=!g;$('gres').innerHTML=g?`Dein Ziel: <b>etwa ${num(g.t)} kcal am Tag</b>. Dein Gewicht hältst du mit rund ${num(g.hold)} kcal.${g.why?' '+g.why:''} Das ist eine Schätzung, dein echter Bedarf kann einige Hundert kcal abweichen. Bewegung ist im Alltag schon eingerechnet.`:''}
 function draw(){
   const foc=document.activeElement?.id,d=day(sel),st=stats(),T=tar(sel),m=wm(sel),me=d.meals||0;
@@ -385,6 +396,8 @@ const clearE=()=>{E={id:'',m:'12',z:[]};$('en').value=$('ea').value=$('ez').valu
 $('ecancel').onclick=clearE;
 $('esave').onclick=()=>{if(!ready)return;const n=$('en').value.trim(),z=E.z.filter(x=>x.g>0);if(!n||!z.length){$('emsg').textContent=n?'Füge mindestens eine Zutat mit Menge hinzu.':'Gib dem Gericht noch einen Namen.';return}
   const id=E.id||'e'+Date.now().toString(36);conf.rec=[{id,n,m:E.m,po:Math.max(1,Math.min(12,Math.round(+$('ep').value)||1)),z,a:$('ea').value.trim()},...(conf.rec||[]).filter(x=>x.id!==id)].slice(0,100);clearE();ropen=id;rpo=1;rf='';rnote=`„${n}“ ist gespeichert.`;$('rq').value='';saveConf();$('rez').scrollIntoView()};
+$('pcopy').onclick=async()=>{const f=$('prof');let ok=false;try{f.focus();f.setSelectionRange(0,f.value.length);ok=document.execCommand('copy')}catch{}if(!ok)try{await navigator.clipboard.writeText(f.value);ok=true}catch{}
+  $('pmsg').textContent=ok?'Kopiert. Füg es jetzt im Chat ein.':'Kopieren hat nicht geklappt. Halte den Text gedrückt und kopier ihn von Hand.'};
 $('xshop').addEventListener('change',e=>{const i=e.target.dataset.xs;if(i!=null&&ready){conf.xs=conf.xs.map((x,j)=>j===+i?{...x,ok:e.target.checked}:x);saveConf()}});
 $('xshop').addEventListener('click',e=>{if(e.target.id==='xclr'&&ready){conf.xs=conf.xs.filter(x=>!x.ok);saveConf()}});
 $('n-tag').onclick=()=>{nview='tag';drawN()};$('n-woche').onclick=()=>{nview='woche';drawN()};
