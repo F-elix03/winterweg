@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="7"><meta name="ww-native" content="2">
+<meta name="ww-version" content="8"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt einen Kalorien- und Nährstofftracker, Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -86,15 +86,15 @@ summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:fl
 <div id="kal"><section class="band"><div class="in"><div class="top"><h2 id="kday"></h2><div class="act"><button id="kprev" aria-label="Vorheriger Tag">Zurück</button><button id="knext" aria-label="Nächster Tag">Weiter</button></div></div>
 <div id="ksum"></div><div id="klist" style="margin-top:20px"></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="in"><h2>Essen eintragen</h2><div id="kmeal" class="seg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
-<input id="kq" class="f" style="margin-top:12px" type="search" autocomplete="off" placeholder="Über 7.000 Lebensmittel suchen" aria-label="Lebensmittel suchen"><div id="hits"></div><div id="recent"></div>
-<div id="pick" hidden><b id="pname" style="font-size:20px"></b><p id="pinfo" class="mut"></p><label style="display:block;margin-top:10px">Menge in Gramm oder ml<input id="pg" class="f" type="number" inputmode="numeric" min="1" max="3000"></label><div id="pport" class="act" style="justify-content:start;margin-top:10px"></div><p id="pk" style="font-weight:700;font-size:20px;margin:12px 0"></p><div class="act" style="justify-content:start"><button id="padd" class="main">Eintragen</button><button id="pno">Abbrechen</button></div></div>
+<input id="kq" class="f" style="margin-top:12px" type="search" autocomplete="off" placeholder="Über 7.000 Lebensmittel suchen" aria-label="Lebensmittel suchen"><button id="scan" class="main" style="width:100%;margin-top:10px" hidden>Strichcode scannen</button><p id="scmsg" role="status" style="margin-top:10px" hidden></p><div id="hits"></div><div id="recent"></div>
+<div id="pick" hidden><b id="pname" style="font-size:20px"></b><p id="pinfo" class="mut"></p><p id="pwarn" style="color:var(--hit);font-weight:600" hidden></p><label style="display:block;margin-top:10px">Menge in Gramm oder ml<input id="pg" class="f" type="number" inputmode="numeric" min="1" max="3000"></label><div id="pport" class="act" style="justify-content:start;margin-top:10px"></div><p id="pk" style="font-weight:700;font-size:20px;margin:12px 0"></p><div class="act" style="justify-content:start"><button id="padd" class="main">Eintragen</button><button id="pno">Abbrechen</button></div></div>
 <details id="kown" style="margin-top:16px"><summary>Selbst eingeben</summary><p class="mut">Für alles, was nicht in der Liste steht. Die Werte findest du auf der Packung.</p><form id="kform"><div class="two"><label style="grid-column:1/-1">Name<input id="on" class="f" maxlength="50" required></label><label>kcal pro 100 g<input id="ok" class="f" type="number" inputmode="decimal" min="0" max="900" step="any" required></label><label>Eiweiß pro 100 g<input id="op" class="f" type="number" inputmode="decimal" min="0" max="100" step="any"></label></div><button class="main" style="margin-top:12px">Weiter zur Menge</button></form></details></div></section>
 <style>.nr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0}.nr .bar{flex-basis:100%}.nr b .mut{font-weight:500}#ntip{margin-top:14px}</style>
 <section class="band"><div class="in"><h2>Vitamine und Mineralstoffe</h2><div class="seg"><button id="n-tag">Dieser Tag</button><button id="n-woche">Schnitt 7 Tage</button></div><div id="nlist" style="margin-top:12px"></div><div id="ntip"></div>
 <p class="mut" style="font-size:15px;margin-top:14px">Das ist eine Schätzung. Einen Mangel kann nur eine Ärztin oder ein Arzt feststellen, nimm deshalb keine Präparate nur wegen dieser Werte. Vitamin D bildet dein Körper vor allem durch Sonne. Jodsalz und selbst eingegebene Produkte sind kaum oder nicht erfasst. In Schwangerschaft und Stillzeit gelten andere Werte.</p></div></section>
 <section class="band" style="border-top:2px solid var(--line)"><div class="in"><details id="kgoal"><summary>Tagesziel berechnen</summary><form id="gform"><div class="two"><label>Geschlecht<select id="gs" class="f"><option value="">Bitte wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></label><label>Alter<input id="ga" class="f" type="number" inputmode="numeric" min="14" max="100" required></label><label>Größe in cm<input id="gh" class="f" type="number" inputmode="numeric" min="130" max="220" required></label><label>Gewicht in kg<input id="gw" class="f" type="number" inputmode="decimal" min="35" max="250" step="any" required></label><label>Alltag<select id="gp" class="f"><option value="1.45">viel sitzen</option><option value="1.6">sitzen und gehen</option><option value="1.8">viel auf den Beinen</option></select></label><label>Ziel<select id="gm" class="f"><option value="ab">leicht abnehmen</option><option value="halt">Gewicht halten</option></select></label></div><div class="act" style="justify-content:start;margin-top:14px"><button class="main">Berechnen</button><button type="button" id="gdel">Ziel löschen</button></div></form><p id="gres" aria-live="polite" style="margin-top:12px"></p></details>
 <p class="mut" style="margin-top:14px;font-size:15px">Alle Angaben sind Richtwerte und bleiben auf deinem Gerät oder in deinem Konto. Bei Vorerkrankungen, Schwangerschaft oder Stillzeit klär dein Ziel ärztlich ab. Wenn dich das Zählen stresst, lass es weg: Deine Punkte hängen nicht davon ab. Ausschalten kannst du es unter „Einstellungen“.</p>
-<p class="mut" style="margin-top:10px;font-size:14px">Nährwerte: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, Deutsche Nährstoffdatenbank, DOI 10.25826/Data20251217-134202-0, Lizenz CC BY 4.0. Gekürzt, gerundet und um einige berechnete Mischgerichte ergänzt. Referenzwerte: DGE.</p></div></section></div>
+<p class="mut" style="margin-top:10px;font-size:14px">Nährwerte: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, Deutsche Nährstoffdatenbank, DOI 10.25826/Data20251217-134202-0, Lizenz CC BY 4.0. Gekürzt, gerundet und um einige berechnete Mischgerichte ergänzt. Referenzwerte: DGE. Gescannte Produkte: <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a>, Lizenz ODbL, von Freiwilligen eingetragen.</p></div></section></div>
 <div id="plan">
 <style>#food{background:var(--soft)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:18px 0 0}dt{color:var(--mut)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}</style>
 <section id="food" class="band"><div class="in"><h2><span id="fday"></span></h2><dl id="meals"></dl></div></section>
@@ -176,9 +176,11 @@ let DB=null,FD=null;
 function db(){if(DB)return;DB=new Map();for(const l of $('bls').textContent.trim().split('\n')){const a=l.split('|');DB.set(a[0],{n:a[1],v:a.slice(2).map(x=>x===''?null:+x)})}
   FD=$('alltag').textContent.trim().split('\n').map(l=>{const[n,c,g,u]=l.split('|');if(c[0]==='-'){const[k,p]=c.slice(1).split(':');return{n,k:+k,p:+p,g:+g,u}}const v=DB.get(c).v;return{n,c,k:v[0],p:v[1]||0,g:+g,u}})}
 const OLD={'Olivenöl oder Rapsöl':'Q180000','Wasser oder Tee, ungesüßt':'N110000','Salatdressing':'X359712'};
+// Werte je 100 g zu einem Code: BLS-Schlüssel oder '#Strichcode' eines gescannten Produkts
+const valuesOf=c=>c[0]==='#'?(conf.my||[]).find(f=>f.b===c.slice(1))?.v:DB.get(c)?.v;
 const codeOf=x=>x.c||OLD[x.n]||FD.find(f=>f.n===x.n)?.c;
 // Summe eines Nährstoffs über Tage: v = Menge pro Tag, q = Anteil der Kalorien, für die ein Wert vorliegt
-function nut(ks,i){db();let v=0,have=0,all=0;for(const k of ks)for(const x of day(k).eat||[]){const c=codeOf(x),w=c&&DB.get(c)?.v[i],e=x.k+1;all+=e;if(w!=null&&c){v+=w*x.g/100;have+=e}}return{v:v/(ks.length||1),q:all?have/all:0}}
+function nut(ks,i){db();let v=0,have=0,all=0;for(const k of ks)for(const x of day(k).eat||[]){const c=codeOf(x),w=c&&valuesOf(c)?.[i],e=x.k+1;all+=e;if(w!=null&&c){v+=w*x.g/100;have+=e}}return{v:v/(ks.length||1),q:all?have/all:0}}
 const MEAL=['Frühstück','Mittagessen','Abendessen','Snacks'],num=n=>Math.round(n).toLocaleString('de-DE'),norm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
 const sumK=(k,f)=>(day(k).eat||[]).reduce((a,x)=>a+x[f],0);
 let view='kal',cur=null,mealSel=(h=>h<11?0:h<15?1:h<17?3:2)(new Date().getHours());
@@ -188,10 +190,10 @@ function goalK(q=conf.kc){if(!q)return null;const w=+q.w,h=+q.h,a=+q.a,bmr=10*w+
 const hits=()=>{const q=norm($('kq').value.trim());if(!q)return[];const w=q.split(/\s+/);db();const ok=n=>{const t=norm(n);return w.every(x=>t.includes(x))},rank=n=>{const t=norm(n);return(t.split(/[ ,/(-]+/).some(x=>x.startsWith(w[0]))?0:1)*1000+t.length};
   const a=[...(conf.my||[]),...FD].filter(f=>ok(f.n)).sort((x,y)=>rank(x.n)-rank(y.n)),b=[];for(const[c,f]of DB)if(c[0]!=='_'&&ok(f.n))b.push({n:f.n,c,k:f.v[0],p:f.v[1]||0,g:0,u:''});
   return[...a.slice(0,8),...b.sort((x,y)=>rank(x.n)-rank(y.n)).slice(0,14)]};
-function drawHits(){const l=hits(),q=$('kq').value.trim();$('hits').innerHTML=l.map((f,i)=>`<button type="button" id="h-${i}" data-i="${i}"><span>${esc(f.n)}</span><span class="mut">${num(f.k)} kcal je 100 g</span></button>`).join('')+(q&&!l.length?'<p class="mut">Nichts gefunden. Trag es unten bei „Selbst eingeben“ ein.</p>':'')}
+function drawHits(){const q=$('kq').value.trim();if(/^\d{8,14}$/.test(q)){$('hits').innerHTML=`<button type="button" id="h-code" data-c="${q}"><span>Strichcode ${q} nachschlagen</span></button>`;return}const l=hits();$('hits').innerHTML=l.map((f,i)=>`<button type="button" id="h-${i}" data-i="${i}"><span>${esc(f.n)}</span><span class="mut">${num(f.k)} kcal je 100 g</span></button>`).join('')+(q&&!l.length?'<p class="mut">Nichts gefunden. Trag es unten bei „Selbst eingeben“ ein.</p>':'')}
 function recents(){const m=new Map();for(const k of Object.keys(days).sort().reverse()){for(const x of [...(days[k].eat||[])].reverse())if(!m.has(x.n))m.set(x.n,x);if(m.size>=6)break}return[...m.values()].slice(0,6)}
 const per=x=>({n:x.n,c:x.c,k:x.k/x.g*100,p:x.p/x.g*100,g:x.g,u:'wie zuletzt'});
-function pick(f){cur=f;$('pick').hidden=false;$('pname').textContent=f.n;$('pinfo').textContent=`${num(f.k)} kcal und ${(+f.p).toLocaleString('de-DE',{maximumFractionDigits:1})} g Eiweiß je 100 g`;$('pg').value=Math.round(f.g||100);
+function pick(f){cur=f;sc('');$('pwarn').hidden=!f.warn;$('pwarn').textContent=f.warn||'';$('pick').hidden=false;$('pname').textContent=f.n;$('pinfo').textContent=`${num(f.k)} kcal und ${(+f.p).toLocaleString('de-DE',{maximumFractionDigits:1})} g Eiweiß je 100 g`;$('pg').value=Math.round(f.g||100);
   $('pport').innerHTML=(f.g?[[.5,'½ '+f.u],[1,'1 '+f.u],[2,'2 × '+f.u]]:[[1,'100 g'],[2,'200 g']]).map(([q,t],i)=>`<button type="button" id="q-${i}" data-g="${Math.round((f.g||100)*q)}">${esc(f.u==='wie zuletzt'?(q===1?'wie zuletzt':q===2?'doppelt':'halb'):t)}</button>`).join('');calc();$('pick').scrollIntoView({block:'center'})}
 const grams=()=>Math.max(0,Math.min(3000,+$('pg').value||0));
 const calc=()=>{$('pk').textContent=cur?num(cur.k*grams()/100)+' kcal':'';$('padd').disabled=!grams()||!ready};
@@ -258,14 +260,33 @@ $('shopx').onclick=()=>{if(ready){conf.shop={};saveConf()}};
 $('seg').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){view=v;drawK();$('v-'+v).focus({preventScroll:true})}});
 $('n-tag').onclick=()=>{nview='tag';drawN()};$('n-woche').onclick=()=>{nview='woche';drawN()};
 $('kprev').onclick=()=>{sel=plus(sel,-1);draw()};$('knext').onclick=()=>{if(sel<today)sel=plus(sel,1);draw()};
-$('kq').addEventListener('input',drawHits);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits()[+b.dataset.i])});
+$('kq').addEventListener('input',drawHits);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.c?byCode(b.dataset.c):pick(hits()[+b.dataset.i])});
 $('recent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(per(recents()[+b.dataset.z]))});
 $('kmeal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mealSel=+b.dataset.m;draw()}});
 $('pport').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('pg').value=b.dataset.g;calc()}});$('pg').addEventListener('input',calc);$('pno').onclick=unpick;
 $('padd').onclick=()=>{const g=grams();if(!cur||!g||!ready)return;const f=cur;edit(d=>{d.eat=[...(d.eat||[]),{id:Date.now().toString(36),m:mealSel,n:f.n,...(f.c?{c:f.c}:{}),g,k:Math.round(f.k*g/100),p:Math.round(f.p*g/10)/10}]});unpick();$('kday').scrollIntoView({block:'center'})};
 $('klist').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.r;if(x)edit(d=>{d.eat=d.eat.filter(y=>y.id!==x)})});
+// ---- Strichcode
+let newCode='';const sc=t=>{$('scmsg').hidden=!t;$('scmsg').textContent=t},keep=f=>{const{warn,...o}=f;conf.my=[o,...(conf.my||[]).filter(x=>f.b?x.b!==f.b:x.n!==f.n)].slice(0,300);saveConf()};
+const canScan=()=>{try{return!!A&&parseFloat(A.appVersion())>=3}catch{return false}};
+if(canScan()){$('scan').hidden=false;$('scan').onclick=()=>{sc('');A.scan()}}
+function byCode(c){if(!ready)return;show('essen');if(conf.koff)return;view='kal';drawK();unpick();const f=(conf.my||[]).find(x=>x.b===c);if(f)return pick(f);
+  if(!canScan())return sc('Zum Nachschlagen brauchst du die App-Version 3.0.');sc('Produkt wird gesucht …');$('scmsg').scrollIntoView({block:'center'});A.lookup(c)}
+window.wwScan=byCode;window.wwNoCam=()=>sc('Ohne Kamera-Freigabe geht das Scannen nicht. Du kannst die Nummer unter dem Strichcode in die Suche tippen.');
+window.wwProduct=j=>{const c=String(j.code||''),own=t=>{newCode=c;sc(t);$('kown').open=true;$('on').focus()};
+  if(j.state==='offline')return sc('Keine Verbindung. Versuch es mit Internet noch einmal oder such das Lebensmittel in der Liste.');
+  if(j.state==='error')return sc('Open Food Facts antwortet gerade nicht. Versuch es später noch einmal.');
+  if(j.state!=='ok')return own('Dieses Produkt ist noch nicht bekannt. Trag die Werte von der Packung ein, dann erkennt die App es beim nächsten Mal.');
+  const p=j.p||{},m=p.nutriments||{},g=(k,x=1)=>{const v=m[k+'_100g'];return v===''||v==null||!isFinite(v)||+v<0?null:+v*x},brand=String(p.brands||'').split(',')[0].trim();
+  let n=String(p.product_name_de||p.product_name||'').trim();n=(n||'Produkt '+c)+(brand&&!norm(n).includes(norm(brand))?' ('+brand+')':'');n=n.slice(0,70);
+  let k=g('energy-kcal');if(k===null){const kj=g('energy-kj')??g('energy');if(kj!==null)k=kj/4.184}
+  if(k===null||k>900){own('Zu diesem Produkt fehlen brauchbare Nährwerte. Trag sie bitte von der Packung ein.');$('on').value=n.slice(0,50);$('ok').focus();return}
+  const pr=g('proteins'),fa=g('fat'),ca=g('carbohydrates'),al=g('alcohol')||0,calc=4*(pr||0)+4*(ca||0)+9*(fa||0)+7*al+2*(g('fiber')||0);
+  const warn=pr===null||fa===null||ca===null?'':Math.abs(calc-k)>Math.max(40,k*.25)&&!al?'Die Angaben passen nicht gut zusammen. Vergleich sie bitte mit der Packung.':'';
+  const sv=+p.serving_quantity||0,pq=+p.product_quantity||0,f={n,b:c,c:'#'+c,k:Math.round(k),p:Math.min(100,pr||0),g:sv>=5&&sv<=600?sv:pq>=5&&pq<=500?pq:0,u:sv>=5&&sv<=600?'Portion':pq>=5&&pq<=500?'Packung':'',v:[k,pr,g('fiber'),g('iron',1e3),g('magnesium',1e3),g('calcium',1e3),g('potassium',1e3),g('zinc',1e3),g('iodine',1e6),g('vitamin-b9',1e6)??g('folates',1e6),g('vitamin-b12',1e6),g('vitamin-c',1e3),g('vitamin-d',1e6)],warn};
+  keep(f);pick(f);if(!warn){$('pwarn').hidden=false;$('pwarn').textContent='Neu gescannt: Vergleich die Kalorien kurz mit der Packung.'}};
 const val=i=>+String($(i).value).replace(',','.');
-$('kform').onsubmit=e=>{e.preventDefault();if(!ready)return;const f={n:$('on').value.trim(),k:val('ok')||0,p:val('op')||0,g:0,u:''};if(!f.n)return;conf.my=[f,...(conf.my||[]).filter(x=>x.n!==f.n)].slice(0,60);saveConf();e.target.reset();$('kown').open=false;pick(f)};
+$('kform').onsubmit=e=>{e.preventDefault();if(!ready)return;const f={n:$('on').value.trim(),k:val('ok')||0,p:val('op')||0,g:0,u:''};if(!f.n)return;if(newCode){f.b=newCode;f.c='#'+newCode;newCode=''}keep(f);e.target.reset();$('kown').open=false;pick(f)};
 $('gform').onsubmit=e=>{e.preventDefault();if(!ready)return;if(!$('gs').value){$('gres').textContent='Bitte wähle noch das Geschlecht, die Formel braucht es.';return}conf.kc={s:$('gs').value,a:val('ga'),h:val('gh'),w:val('gw'),p:+$('gp').value,m:$('gm').value};saveConf()};
 $('gdel').onclick=()=>{conf.kc=null;$('gform').reset();saveConf()};
 $('kgoal').addEventListener('toggle',()=>{const q=conf.kc;if(q&&$('kgoal').open&&!$('ga').value)for(const[i,v]of[['gs',q.s],['ga',q.a],['gh',q.h],['gw',q.w],['gp',q.p],['gm',q.m]])$(i).value=v});

@@ -16,7 +16,7 @@ public class PrivacyActivity extends Activity {
         t.setText("Winterweg liest Schritte, Trainings und Schlaf der letzten 7 Tage, um deine Ziele automatisch abzuhaken.\n\n"
                 + "Die Werte werden nur in der App auf deinem Handy gespeichert und nicht an einen Server von Winterweg gesendet. "
                 + "Falls du die Android-Sicherung eingeschaltet hast, kann dein Stand darin enthalten sein.\n\n"
-                + "Das Internet nutzt die App nur, um neue Versionen herunterzuladen.");
+                + "Das Internet nutzt die App nur, um neue Versionen herunterzuladen und um gescannte Strichcode-Nummern bei Open Food Facts nachzuschlagen. Kamerabilder verlassen das Handy nicht.");
         ScrollView s = new ScrollView(this);
         s.addView(t);
         setContentView(s);

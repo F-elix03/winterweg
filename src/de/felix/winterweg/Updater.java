@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /** Holt neue Seiteninhalte aus dem Repository. Die mitgelieferte Seite bleibt immer als Rückfall erhalten. */
 final class Updater {
     static final String BASE = "https://raw.githubusercontent.com/F-elix03/winterweg/main/app/";
-    static final int NATIVE = 2; // Stand der Handyfunktionen, die eine Seite voraussetzen darf
+    static final int NATIVE = 3; // Stand der Handyfunktionen, die eine Seite voraussetzen darf
     private static final int MAX = 5_000_000;
 
     static File dir(Context c) { return new File(c.getFilesDir(), "www"); }

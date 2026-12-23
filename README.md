@@ -11,3 +11,8 @@ Schrift: Barlow (SIL Open Font License, siehe `assets/fonts/LICENSE.txt`).
 Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 – Deutsche Nährstoffdatenbank. Karlsruhe.
 DOI 10.25826/Data20251217-134202-0, https://www.blsdb.de, Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 `data/bls.txt` ist ein Auszug mit Änderungen (beschrieben in `tools/make_bls.py`) und wird nicht vom Max Rubner-Institut veröffentlicht.
+
+## Fremdbestandteile der Android-App
+
+ZXing core 3.4.1 (Apache License 2.0, https://github.com/zxing/zxing) für die Strichcode-Erkennung.
+Produktdaten: Open Food Facts (ODbL), abgefragt zur Laufzeit.

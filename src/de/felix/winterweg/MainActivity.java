@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private boolean dark, loaded, pending;
     private long checked;
+    private String scanned;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -58,7 +59,7 @@ public class MainActivity extends Activity {
         super.onResume();
         web.onResume();
         if (pending) load();
-        else if (loaded) health(false);
+        else if (loaded) { health(false); deliver(); }
         update();
     }
 
@@ -92,6 +93,23 @@ public class MainActivity extends Activity {
 
     private void send(JSONObject o) { js("window.wwHealth&&wwHealth(" + o + ")"); }
 
+    /** Übergibt den gescannten Code, sobald die Seite bereit ist. */
+    private void deliver() {
+        if (scanned == null || !loaded) return;
+        js("window.wwScan&&wwScan('" + scanned + "')");
+        scanned = null;
+    }
+
+    private void scan() {
+        if (checkSelfPermission("android.permission.CAMERA") != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{"android.permission.CAMERA"}, 3);
+        else startActivityForResult(new Intent(this, ScanActivity.class), 4);
+    }
+
+    @Override protected void onActivityResult(int code, int res, Intent d) {
+        String c = code == 4 && res == RESULT_OK && d != null ? d.getStringExtra("code") : null;
+        if (c != null && c.matches("\\d{8,14}")) scanned = c;
+    }
+
     private void askNotify() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(NOTIFY) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{NOTIFY}, 2);
@@ -99,6 +117,10 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
         if (code == 1) health(false);
+        if (code == 3) {
+            if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) scan();
+            else js("window.wwNoCam&&wwNoCam()");
+        }
     }
 
     @Override protected void onPause() { web.onPause(); super.onPause(); }
@@ -108,18 +130,29 @@ public class MainActivity extends Activity {
     private final class Bridge {
         private void ui(Runnable r) { runOnUiThread(r); }
 
-        @JavascriptInterface public String appVersion() { return "2.0"; }
+        @JavascriptInterface public String appVersion() { return "3.0"; }
 
         @JavascriptInterface public void ready() { ui(new Runnable() { @Override public void run() {
             loaded = true;
             Alarms.prefs(MainActivity.this).edit().putInt("tries", 0).apply();
             health(false);
+            deliver();
             if (pending) js("wwUpdate()");
         } }); }
 
         @JavascriptInterface public void applyUpdate() { ui(new Runnable() { @Override public void run() { if (pending) load(); } }); }
 
         @JavascriptInterface public void connectHealth() { ui(new Runnable() { @Override public void run() { health(true); } }); }
+
+        @JavascriptInterface public void scan() { ui(new Runnable() { @Override public void run() { MainActivity.this.scan(); } }); }
+
+        @JavascriptInterface public void lookup(final String code) {
+            if (code == null || !code.matches("\\d{8,14}")) return;
+            new Thread(new Runnable() { @Override public void run() {
+                final JSONObject o = Products.get(code);
+                ui(new Runnable() { @Override public void run() { js("window.wwProduct&&wwProduct(" + o + ")"); } });
+            } }).start();
+        }
 
         @JavascriptInterface public void openHealthSettings() { ui(new Runnable() { @Override public void run() {
             try {
