@@ -135,6 +135,54 @@ Bier|P163000|500|Flasche
 Bier, alkoholfrei|P163100|500|Flasche
 Wein|P2A3000|200|Glas
 Glühwein|P281000|200|Tasse
+Zwiebel|G480100|80|Stück
+Frühlingszwiebel|G482100|20|Stück
+Knoblauch|G490100|4|Zehe
+Spinat|G211100|150|Portion
+Zucchini|G582100|200|Stück
+Aubergine|G510100|250|Stück
+Champignons|K701100|125|Portion
+Blumenkohl|G311100|200|Portion
+Lauch|G470100|150|Stange
+Kürbis, Hokkaido|G581000|250|Portion
+Erbsen, tiefgekühlt|G760200|100|Portion
+Grüne Bohnen|G710100|150|Portion
+Brokkoli, roh|G312100|200|Portion
+Rucola|G130100|40|Handvoll
+Petersilie|G250100|10|Esslöffel
+Ingwer|R211200|10|Stück
+Avocado|F502100|100|halbe Frucht
+Birne|F130100|160|Stück
+Kiwi|F514100|75|Stück
+Zitronensaft|F601600|15|Esslöffel
+Dosentomaten|G568900|200|halbe Dose
+Tomatenmark|R160000|15|Esslöffel
+Gemüsebrühe|X416243|250|Tasse
+Kokosmilch|H154000|50|Portion
+Sojasoße|R143000|15|Esslöffel
+Senf|R132000|10|Teelöffel
+Balsamico|R125000|10|Esslöffel
+Parmesan|M306400|15|Portion
+Räucherlachs|T410600|50|Portion
+Seelachsfilet, roh|T207100|150|Filet
+Lachsfilet, roh|T410100|125|Filet
+Hähnchenbrust, roh|V416100|150|Portion
+Rinderhackfleisch, roh|U010100|125|Portion
+Ei, roh|E111100|55|Stück
+Kartoffeln, roh|K110100|250|Portion
+Reis, trocken|C359000|65|Portion
+Vollkornnudeln, trocken|E510000|80|Portion
+Couscous, trocken|C119200|60|Portion
+Bulgur, trocken|C119100|60|Portion
+Rote Linsen, trocken|H730000|70|Portion
+Dinkelvollkornmehl|C235000|50|Portion
+Leinsamen, geschrotet|H410400|10|Esslöffel
+Chiasamen|H480100|10|Esslöffel
+Kürbiskerne|H310100|10|Esslöffel
+Oliven|H510802|20|Portion
+Fladenbrot|B782100|80|Stück
+Hummus|H960000|40|Portion
+Kakaopulver|S713000|5|Teelöffel
 Proteinriegel|-360:32|50|Riegel
 Proteinpulver|-385:78|30|Portion'''.split('\n')
 out, mix = [], []

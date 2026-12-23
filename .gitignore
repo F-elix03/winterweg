@@ -2,3 +2,4 @@ winterweg.keystore
 *.apk
 build/
 *.idsig
+__pycache__/

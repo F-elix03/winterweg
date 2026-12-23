@@ -1,0 +1,1149 @@
+[
+ {
+  "id": "r01",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Overnight Oats mit Beeren",
+  "min": 5,
+  "z": [
+   [
+    "Haferflocken",
+    50.0
+   ],
+   [
+    "Skyr",
+    120.0
+   ],
+   [
+    "Milch 1,5 %",
+    120.0
+   ],
+   [
+    "Beeren",
+    100.0
+   ],
+   [
+    "Chiasamen",
+    8.0
+   ]
+  ],
+  "a": [
+   "Haferflocken, Skyr, Milch und Chiasamen in einem Glas verrühren.",
+   "Über Nacht abgedeckt in den Kühlschrank stellen.",
+   "Morgens die Beeren daraufgeben."
+  ]
+ },
+ {
+  "id": "r02",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Warmes Apfel-Zimt-Porridge",
+  "min": 10,
+  "z": [
+   [
+    "Haferflocken",
+    55.0
+   ],
+   [
+    "Milch 1,5 %",
+    250.0
+   ],
+   [
+    "Apfel",
+    120.0
+   ],
+   [
+    "Leinsamen, geschrotet",
+    10.0
+   ],
+   [
+    "Nüsse",
+    10.0
+   ]
+  ],
+  "a": [
+   "Haferflocken, Leinsamen und Milch in einem Topf aufkochen.",
+   "Bei kleiner Hitze 5 Minuten rühren, bis es cremig ist.",
+   "Apfelwürfel und etwas Zimt unterheben, Nüsse darüberstreuen."
+  ]
+ },
+ {
+  "id": "r03",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Vollkornbrot mit Avocado und Ei",
+  "min": 10,
+  "z": [
+   [
+    "Vollkornbrot",
+    100.0
+   ],
+   [
+    "Avocado",
+    60.0
+   ],
+   [
+    "Ei, roh",
+    55.0
+   ],
+   [
+    "Tomate",
+    80.0
+   ],
+   [
+    "Zitronensaft",
+    5.0
+   ]
+  ],
+  "a": [
+   "Das Ei 7 bis 9 Minuten kochen.",
+   "Avocado mit Zitronensaft, Salz und Pfeffer zerdrücken und aufs Brot streichen.",
+   "Mit Tomaten- und Eischeiben belegen."
+  ]
+ },
+ {
+  "id": "r04",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Haferpfannkuchen mit Skyr und Obst",
+  "min": 15,
+  "z": [
+   [
+    "Haferflocken",
+    50.0
+   ],
+   [
+    "Ei, roh",
+    55.0
+   ],
+   [
+    "Banane",
+    80.0
+   ],
+   [
+    "Skyr",
+    100.0
+   ],
+   [
+    "Beeren",
+    80.0
+   ],
+   [
+    "Rapsöl",
+    4.0
+   ]
+  ],
+  "a": [
+   "Haferflocken, Ei und Banane pürieren und 5 Minuten quellen lassen.",
+   "Kleine Pfannkuchen in wenig Öl bei mittlerer Hitze je Seite 2 Minuten braten.",
+   "Mit Skyr und Beeren servieren."
+  ]
+ },
+ {
+  "id": "r05",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Tomaten-Spinat-Rührei",
+  "min": 10,
+  "z": [
+   [
+    "Ei, roh",
+    110.0
+   ],
+   [
+    "Spinat",
+    60.0
+   ],
+   [
+    "Tomate",
+    100.0
+   ],
+   [
+    "Vollkornbrot",
+    75.0
+   ],
+   [
+    "Rapsöl",
+    5.0
+   ]
+  ],
+  "a": [
+   "Spinat und Tomatenstücke 2 Minuten im heißen Öl anbraten.",
+   "Verquirlte Eier dazugeben und langsam stocken lassen, bis nichts mehr flüssig ist.",
+   "Würzen und mit Brot essen."
+  ]
+ },
+ {
+  "id": "r06",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Lachsbrot mit Kräuterquark",
+  "min": 5,
+  "z": [
+   [
+    "Räucherlachs",
+    50.0
+   ],
+   [
+    "Vollkornbrot",
+    100.0
+   ],
+   [
+    "Kräuterquark",
+    60.0
+   ],
+   [
+    "Gurke",
+    100.0
+   ]
+  ],
+  "a": [
+   "Brot mit Kräuterquark bestreichen.",
+   "Lachs und Gurkenscheiben darauflegen, mit Pfeffer würzen."
+  ]
+ },
+ {
+  "id": "r07",
+  "d": "2026-12-23",
+  "m": "0",
+  "n": "Quark mit Birne und Kürbiskernen",
+  "min": 5,
+  "z": [
+   [
+    "Magerquark",
+    200.0
+   ],
+   [
+    "Birne",
+    150.0
+   ],
+   [
+    "Milch 1,5 %",
+    40.0
+   ],
+   [
+    "Haferflocken",
+    30.0
+   ],
+   [
+    "Kürbiskerne",
+    10.0
+   ]
+  ],
+  "a": [
+   "Quark mit der Milch glatt rühren.",
+   "Birne würfeln und mit Haferflocken und Kernen darübergeben."
+  ]
+ },
+ {
+  "id": "r08",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Rote-Linsen-Curry mit Spinat",
+  "min": 25,
+  "z": [
+   [
+    "Rote Linsen, trocken",
+    70.0
+   ],
+   [
+    "Spinat",
+    100.0
+   ],
+   [
+    "Dosentomaten",
+    150.0
+   ],
+   [
+    "Kokosmilch",
+    50.0
+   ],
+   [
+    "Zwiebel",
+    50.0
+   ],
+   [
+    "Reis, trocken",
+    40.0
+   ],
+   [
+    "Knoblauch",
+    4.0
+   ],
+   [
+    "Rapsöl",
+    5.0
+   ]
+  ],
+  "a": [
+   "Reis nach Packung kochen.",
+   "Zwiebel und Knoblauch im Öl anbraten, 1 bis 2 Teelöffel Currypulver kurz mitrösten.",
+   "Linsen, Tomaten, Kokosmilch und 150 ml Wasser dazugeben und 12 bis 15 Minuten köcheln.",
+   "Spinat unterheben, zusammenfallen lassen und abschmecken."
+  ]
+ },
+ {
+  "id": "r09",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Ofenlachs mit Brokkoli und Kartoffeln",
+  "min": 35,
+  "z": [
+   [
+    "Lachsfilet, roh",
+    125.0
+   ],
+   [
+    "Brokkoli, roh",
+    200.0
+   ],
+   [
+    "Kartoffeln, roh",
+    220.0
+   ],
+   [
+    "Olivenöl",
+    8.0
+   ],
+   [
+    "Zitronensaft",
+    10.0
+   ]
+  ],
+  "a": [
+   "Ofen auf 200 °C vorheizen. Kartoffeln in Spalten schneiden, mit der Hälfte des Öls mischen und 15 Minuten backen.",
+   "Brokkoli mit restlichem Öl und den Lachs dazulegen, salzen und pfeffern.",
+   "Weitere 15 Minuten backen, bis der Lachs durch ist. Mit Zitrone beträufeln."
+  ]
+ },
+ {
+  "id": "r10",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Hähnchen-Brokkoli-Pfanne mit Sojasoße",
+  "min": 25,
+  "z": [
+   [
+    "Hähnchenbrust, roh",
+    150.0
+   ],
+   [
+    "Brokkoli, roh",
+    180.0
+   ],
+   [
+    "Paprika",
+    100.0
+   ],
+   [
+    "Reis, trocken",
+    55.0
+   ],
+   [
+    "Sojasoße",
+    20.0
+   ],
+   [
+    "Ingwer",
+    5.0
+   ],
+   [
+    "Rapsöl",
+    8.0
+   ]
+  ],
+  "a": [
+   "Reis nach Packung kochen.",
+   "Hähnchen in Streifen im heißen Öl rundum anbraten.",
+   "Brokkoli, Paprika und Ingwer dazugeben, einen Schuss Wasser angießen und 6 bis 8 Minuten garen.",
+   "Mit Sojasoße abschmecken. Das Fleisch muss innen ganz weiß sein."
+  ]
+ },
+ {
+  "id": "r11",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Vollkornnudeln mit Linsenbolognese",
+  "min": 30,
+  "z": [
+   [
+    "Vollkornnudeln, trocken",
+    75.0
+   ],
+   [
+    "Rote Linsen, trocken",
+    45.0
+   ],
+   [
+    "Dosentomaten",
+    200.0
+   ],
+   [
+    "Karotte",
+    70.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Tomatenmark",
+    10.0
+   ],
+   [
+    "Olivenöl",
+    6.0
+   ],
+   [
+    "Parmesan",
+    10.0
+   ]
+  ],
+  "a": [
+   "Zwiebel und fein gewürfelte Karotte im Öl anbraten, Tomatenmark kurz mitrösten.",
+   "Linsen, Tomaten und 120 ml Wasser zugeben und 15 Minuten köcheln.",
+   "Nudeln kochen, mit der Soße mischen und Parmesan darüberreiben."
+  ]
+ },
+ {
+  "id": "r12",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Gemüse-Omelett mit Feta",
+  "min": 15,
+  "z": [
+   [
+    "Ei, roh",
+    120.0
+   ],
+   [
+    "Paprika",
+    80.0
+   ],
+   [
+    "Champignons",
+    80.0
+   ],
+   [
+    "Feta",
+    35.0
+   ],
+   [
+    "Vollkornbrot",
+    50.0
+   ],
+   [
+    "Rapsöl",
+    5.0
+   ]
+  ],
+  "a": [
+   "Paprika und Champignons 5 Minuten im Öl anbraten.",
+   "Verquirlte Eier darübergießen, Feta darüberbröseln.",
+   "Zugedeckt bei kleiner Hitze 5 bis 7 Minuten stocken lassen und mit Brot servieren."
+  ]
+ },
+ {
+  "id": "r13",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Kichererbsen-Couscous-Salat",
+  "min": 15,
+  "z": [
+   [
+    "Kichererbsen",
+    140.0
+   ],
+   [
+    "Couscous, trocken",
+    50.0
+   ],
+   [
+    "Gurke",
+    100.0
+   ],
+   [
+    "Tomate",
+    120.0
+   ],
+   [
+    "Petersilie",
+    10.0
+   ],
+   [
+    "Feta",
+    30.0
+   ],
+   [
+    "Olivenöl",
+    8.0
+   ],
+   [
+    "Zitronensaft",
+    15.0
+   ]
+  ],
+  "a": [
+   "Couscous mit der gleichen Menge kochendem Wasser übergießen und 5 Minuten quellen lassen.",
+   "Gemüse würfeln und mit Kichererbsen und Petersilie untermischen.",
+   "Mit Öl, Zitrone, Salz und Pfeffer anmachen, Feta darüberbröseln."
+  ]
+ },
+ {
+  "id": "r14",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Kürbis-Linsen-Suppe",
+  "min": 30,
+  "z": [
+   [
+    "Kürbis, Hokkaido",
+    250.0
+   ],
+   [
+    "Rote Linsen, trocken",
+    50.0
+   ],
+   [
+    "Karotte",
+    80.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Gemüsebrühe",
+    350.0
+   ],
+   [
+    "Kokosmilch",
+    30.0
+   ],
+   [
+    "Ingwer",
+    5.0
+   ],
+   [
+    "Rapsöl",
+    5.0
+   ],
+   [
+    "Vollkornbrot",
+    50.0
+   ]
+  ],
+  "a": [
+   "Zwiebel und Ingwer im Öl anbraten, gewürfelten Kürbis und Karotte kurz mitbraten.",
+   "Linsen und Brühe zugeben und 20 Minuten köcheln.",
+   "Pürieren, Kokosmilch einrühren, würzen und mit Brot essen."
+  ]
+ },
+ {
+  "id": "r15",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Chili sin Carne aus einem Topf",
+  "min": 30,
+  "z": [
+   [
+    "Kidneybohnen",
+    150.0
+   ],
+   [
+    "Mais",
+    70.0
+   ],
+   [
+    "Dosentomaten",
+    200.0
+   ],
+   [
+    "Paprika",
+    100.0
+   ],
+   [
+    "Zwiebel",
+    50.0
+   ],
+   [
+    "Tomatenmark",
+    10.0
+   ],
+   [
+    "Reis, trocken",
+    35.0
+   ],
+   [
+    "Rapsöl",
+    5.0
+   ]
+  ],
+  "a": [
+   "Reis nach Packung kochen.",
+   "Zwiebel und Paprika im Öl anbraten, Tomatenmark mitrösten.",
+   "Bohnen, Mais und Tomaten zugeben, mit Paprikapulver, Kreuzkümmel und Chili würzen.",
+   "20 Minuten köcheln und mit Reis servieren."
+  ]
+ },
+ {
+  "id": "r16",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Ofengemüse mit Kichererbsen und Joghurtdip",
+  "min": 40,
+  "z": [
+   [
+    "Kichererbsen",
+    140.0
+   ],
+   [
+    "Zucchini",
+    150.0
+   ],
+   [
+    "Paprika",
+    120.0
+   ],
+   [
+    "Karotte",
+    100.0
+   ],
+   [
+    "Kartoffeln, roh",
+    120.0
+   ],
+   [
+    "Olivenöl",
+    10.0
+   ],
+   [
+    "Naturjoghurt 1,5 %",
+    100.0
+   ]
+  ],
+  "a": [
+   "Ofen auf 200 °C vorheizen.",
+   "Gemüse in Stücke schneiden, mit Kichererbsen, Öl und Gewürzen mischen.",
+   "30 Minuten backen und einmal wenden.",
+   "Joghurt mit Salz und etwas Zitrone verrühren und dazu essen."
+  ]
+ },
+ {
+  "id": "r17",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Geflügelstreifen mit Champignons und Reis",
+  "min": 25,
+  "z": [
+   [
+    "Hähnchenbrust, roh",
+    140.0
+   ],
+   [
+    "Champignons",
+    150.0
+   ],
+   [
+    "Lauch",
+    100.0
+   ],
+   [
+    "Frischkäse",
+    30.0
+   ],
+   [
+    "Reis, trocken",
+    55.0
+   ],
+   [
+    "Rapsöl",
+    8.0
+   ]
+  ],
+  "a": [
+   "Reis nach Packung kochen.",
+   "Geflügelstreifen im Öl anbraten und herausnehmen.",
+   "Champignons und Lauch 6 Minuten braten, Frischkäse mit 80 ml Wasser einrühren.",
+   "Fleisch wieder zugeben und garen, bis es innen ganz weiß ist."
+  ]
+ },
+ {
+  "id": "r18",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Pellkartoffeln mit Kräuterquark",
+  "min": 30,
+  "z": [
+   [
+    "Kartoffeln, roh",
+    300.0
+   ],
+   [
+    "Magerquark",
+    200.0
+   ],
+   [
+    "Frühlingszwiebel",
+    30.0
+   ],
+   [
+    "Petersilie",
+    10.0
+   ],
+   [
+    "Rapsöl",
+    10.0
+   ],
+   [
+    "Gurke",
+    150.0
+   ]
+  ],
+  "a": [
+   "Kartoffeln mit Schale 20 bis 25 Minuten kochen.",
+   "Quark mit einem Schuss Wasser, Kräutern, Salz und Pfeffer verrühren.",
+   "Öl über den Quark geben und mit Gurkenscheiben servieren."
+  ]
+ },
+ {
+  "id": "r19",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Seelachs mit Tomaten-Zucchini-Gemüse",
+  "min": 25,
+  "z": [
+   [
+    "Seelachsfilet, roh",
+    170.0
+   ],
+   [
+    "Zucchini",
+    200.0
+   ],
+   [
+    "Dosentomaten",
+    200.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Kartoffeln, roh",
+    200.0
+   ],
+   [
+    "Olivenöl",
+    10.0
+   ]
+  ],
+  "a": [
+   "Kartoffeln in Salzwasser kochen.",
+   "Zwiebel und Zucchini im Öl anbraten, Tomaten zugeben und 8 Minuten köcheln.",
+   "Fisch hineinlegen und zugedeckt 8 bis 10 Minuten garen, bis er sich leicht zerteilen lässt."
+  ]
+ },
+ {
+  "id": "r20",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Tofu-Erdnuss-Pfanne",
+  "min": 25,
+  "z": [
+   [
+    "Tofu, natur",
+    140.0
+   ],
+   [
+    "Brokkoli, roh",
+    150.0
+   ],
+   [
+    "Karotte",
+    80.0
+   ],
+   [
+    "Erdnussmus",
+    20.0
+   ],
+   [
+    "Sojasoße",
+    20.0
+   ],
+   [
+    "Reis, trocken",
+    50.0
+   ],
+   [
+    "Rapsöl",
+    6.0
+   ]
+  ],
+  "a": [
+   "Reis nach Packung kochen.",
+   "Tofuwürfel im Öl knusprig braten und herausnehmen.",
+   "Gemüse mit etwas Wasser 7 Minuten garen.",
+   "Erdnussmus mit Sojasoße und 4 Esslöffeln Wasser verrühren, mit dem Tofu unterheben."
+  ]
+ },
+ {
+  "id": "r21",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Spinat-Feta-Nudeln",
+  "min": 20,
+  "z": [
+   [
+    "Vollkornnudeln, trocken",
+    80.0
+   ],
+   [
+    "Spinat",
+    150.0
+   ],
+   [
+    "Feta",
+    45.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Knoblauch",
+    4.0
+   ],
+   [
+    "Tomate",
+    100.0
+   ],
+   [
+    "Olivenöl",
+    6.0
+   ]
+  ],
+  "a": [
+   "Nudeln kochen und eine halbe Tasse Kochwasser aufheben.",
+   "Zwiebel und Knoblauch im Öl anbraten, Spinat zusammenfallen lassen.",
+   "Nudeln, Tomaten, Feta und etwas Kochwasser untermischen."
+  ]
+ },
+ {
+  "id": "r22",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Bulgur-Pfanne mit Hackfleisch",
+  "min": 25,
+  "z": [
+   [
+    "Rinderhackfleisch, roh",
+    110.0
+   ],
+   [
+    "Bulgur, trocken",
+    55.0
+   ],
+   [
+    "Paprika",
+    120.0
+   ],
+   [
+    "Zucchini",
+    120.0
+   ],
+   [
+    "Dosentomaten",
+    150.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Naturjoghurt 1,5 %",
+    60.0
+   ]
+  ],
+  "a": [
+   "Hackfleisch ohne zusätzliches Öl krümelig und ganz durch braten.",
+   "Zwiebel, Paprika und Zucchini 4 Minuten mitbraten.",
+   "Bulgur, Tomaten und 120 ml Wasser zugeben, zugedeckt 10 bis 12 Minuten quellen lassen.",
+   "Mit Joghurt servieren."
+  ]
+ },
+ {
+  "id": "r23",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Blumenkohl-Kartoffel-Curry",
+  "min": 30,
+  "z": [
+   [
+    "Blumenkohl",
+    220.0
+   ],
+   [
+    "Kartoffeln, roh",
+    180.0
+   ],
+   [
+    "Erbsen, tiefgekühlt",
+    100.0
+   ],
+   [
+    "Kokosmilch",
+    50.0
+   ],
+   [
+    "Dosentomaten",
+    120.0
+   ],
+   [
+    "Zwiebel",
+    40.0
+   ],
+   [
+    "Rapsöl",
+    6.0
+   ]
+  ],
+  "a": [
+   "Zwiebel im Öl anbraten, Currypulver kurz mitrösten.",
+   "Kartoffelwürfel, Blumenkohl, Tomaten, Kokosmilch und 150 ml Wasser zugeben.",
+   "20 Minuten köcheln, die Erbsen in den letzten 5 Minuten mitgaren."
+  ]
+ },
+ {
+  "id": "r24",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Belegtes Fladenbrot mit Hähnchen und Hummus",
+  "min": 15,
+  "z": [
+   [
+    "Hähnchenbrust, roh",
+    120.0
+   ],
+   [
+    "Fladenbrot",
+    80.0
+   ],
+   [
+    "Hummus",
+    35.0
+   ],
+   [
+    "Blattsalat ohne Dressing",
+    50.0
+   ],
+   [
+    "Tomate",
+    80.0
+   ],
+   [
+    "Gurke",
+    80.0
+   ],
+   [
+    "Rapsöl",
+    4.0
+   ]
+  ],
+  "a": [
+   "Hähnchen in Streifen würzen und im Öl braten, bis es innen ganz weiß ist.",
+   "Fladenbrot kurz erwärmen und mit Hummus bestreichen.",
+   "Mit Salat, Gemüse und Hähnchen füllen."
+  ]
+ },
+ {
+  "id": "r25",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Zucchini-Hafer-Puffer mit Quark",
+  "min": 25,
+  "z": [
+   [
+    "Zucchini",
+    200.0
+   ],
+   [
+    "Haferflocken",
+    45.0
+   ],
+   [
+    "Ei, roh",
+    55.0
+   ],
+   [
+    "Magerquark",
+    150.0
+   ],
+   [
+    "Frühlingszwiebel",
+    20.0
+   ],
+   [
+    "Rapsöl",
+    10.0
+   ]
+  ],
+  "a": [
+   "Zucchini raspeln, salzen, 5 Minuten stehen lassen und gut ausdrücken.",
+   "Mit Haferflocken, Ei und Frühlingszwiebel mischen und 5 Minuten quellen lassen.",
+   "Puffer im Öl je Seite 3 bis 4 Minuten braten und mit gewürztem Quark essen."
+  ]
+ },
+ {
+  "id": "r26",
+  "d": "2026-12-23",
+  "m": "12",
+  "n": "Erbsen-Kartoffel-Suppe mit Ei",
+  "min": 25,
+  "z": [
+   [
+    "Erbsen, tiefgekühlt",
+    180.0
+   ],
+   [
+    "Kartoffeln, roh",
+    150.0
+   ],
+   [
+    "Lauch",
+    80.0
+   ],
+   [
+    "Gemüsebrühe",
+    350.0
+   ],
+   [
+    "Ei, roh",
+    55.0
+   ],
+   [
+    "Vollkornbrot",
+    50.0
+   ],
+   [
+    "Rapsöl",
+    4.0
+   ]
+  ],
+  "a": [
+   "Lauch im Öl andünsten, Kartoffelwürfel und Brühe zugeben und 12 Minuten kochen.",
+   "Erbsen zugeben, 5 Minuten mitgaren und pürieren.",
+   "Mit hart gekochtem Ei und Brot servieren."
+  ]
+ },
+ {
+  "id": "r27",
+  "d": "2026-12-23",
+  "m": "3",
+  "n": "Schoko-Skyr mit Banane",
+  "min": 5,
+  "z": [
+   [
+    "Skyr",
+    150.0
+   ],
+   [
+    "Banane",
+    80.0
+   ],
+   [
+    "Kakaopulver",
+    6.0
+   ]
+  ],
+  "a": [
+   "Skyr mit dem Kakao glatt rühren.",
+   "Bananenscheiben unterheben. Extra Zucker brauchst du meistens nicht."
+  ]
+ },
+ {
+  "id": "r28",
+  "d": "2026-12-23",
+  "m": "3",
+  "n": "Knusprige Ofen-Kichererbsen",
+  "min": 35,
+  "z": [
+   [
+    "Kichererbsen",
+    90.0
+   ],
+   [
+    "Olivenöl",
+    4.0
+   ]
+  ],
+  "a": [
+   "Ofen auf 200 °C vorheizen. Kichererbsen abspülen und sehr gut trocken tupfen.",
+   "Mit Öl, Salz und Paprikapulver mischen.",
+   "25 bis 30 Minuten knusprig backen und etwas abkühlen lassen. Gute Alternative zu Chips."
+  ]
+ },
+ {
+  "id": "r29",
+  "d": "2026-12-23",
+  "m": "3",
+  "n": "Gemüsesticks mit Hummus",
+  "min": 5,
+  "z": [
+   [
+    "Hummus",
+    40.0
+   ],
+   [
+    "Karotte",
+    80.0
+   ],
+   [
+    "Paprika",
+    80.0
+   ],
+   [
+    "Gurke",
+    80.0
+   ]
+  ],
+  "a": [
+   "Gemüse in Stifte schneiden.",
+   "Mit Hummus als Dip essen, in der Küche statt am PC."
+  ]
+ },
+ {
+  "id": "r30",
+  "d": "2026-12-23",
+  "m": "3",
+  "n": "Bratapfel mit Nüssen und Quark",
+  "min": 25,
+  "z": [
+   [
+    "Apfel",
+    160.0
+   ],
+   [
+    "Nüsse",
+    12.0
+   ],
+   [
+    "Haferflocken",
+    10.0
+   ],
+   [
+    "Magerquark",
+    100.0
+   ],
+   [
+    "Honig",
+    7.0
+   ]
+  ],
+  "a": [
+   "Ofen auf 180 °C vorheizen und den Apfel aushöhlen.",
+   "Nüsse, Haferflocken, Honig und Zimt mischen und einfüllen.",
+   "20 bis 25 Minuten backen und mit Quark servieren."
+  ]
+ }
+]
