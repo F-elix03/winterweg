@@ -26,8 +26,9 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int bg = Color.parseColor(dark ? "#241022" : "#ffffff");
-        getWindow().setStatusBarColor(Color.parseColor(dark ? "#5a2150" : "#ffc2a6"));
+        android.content.SharedPreferences pr = Alarms.prefs(this);
+        int bg = Color.parseColor(pr.getString(dark ? "botD" : "botL", dark ? "#0f1f24" : "#ffffff"));
+        getWindow().setStatusBarColor(Color.parseColor(pr.getString(dark ? "topD" : "topL", dark ? "#17414a" : "#ffc2a6")));
         getWindow().setNavigationBarColor(bg);
         // 0x10 = SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (ab API 26)
         getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 0x10);
@@ -130,7 +131,18 @@ public class MainActivity extends Activity {
     private final class Bridge {
         private void ui(Runnable r) { runOnUiThread(r); }
 
-        @JavascriptInterface public String appVersion() { return "3.0"; }
+        @JavascriptInterface public String appVersion() { return "3.1"; }
+
+        /** Farben von Status- und Navigationsleiste, passend zur gewählten Farbe der Seite. */
+        @JavascriptInterface public void setBars(final String top, final String bottom) {
+            if (!top.matches("#[0-9a-f]{6}") || !bottom.matches("#[0-9a-f]{6}")) return;
+            ui(new Runnable() { @Override public void run() {
+                getWindow().setStatusBarColor(Color.parseColor(top));
+                getWindow().setNavigationBarColor(Color.parseColor(bottom));
+                if (web != null) web.setBackgroundColor(Color.parseColor(bottom));
+                Alarms.prefs(MainActivity.this).edit().putString(dark ? "topD" : "topL", top).putString(dark ? "botD" : "botL", bottom).apply();
+            } });
+        }
 
         @JavascriptInterface public void ready() { ui(new Runnable() { @Override public void run() {
             loaded = true;

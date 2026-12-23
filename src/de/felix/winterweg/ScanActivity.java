@@ -44,7 +44,7 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
         root.addView(view, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         View frame = new View(this);
         GradientDrawable g = new GradientDrawable();
-        g.setStroke((int) (3 * d), Color.parseColor("#ff7d9f"));
+        g.setStroke((int) (3 * d), Color.parseColor("#5cc8d4"));
         g.setCornerRadius(14 * d);
         frame.setBackground(g);
         root.addView(frame, new FrameLayout.LayoutParams((int) (300 * d), (int) (170 * d), Gravity.CENTER));
@@ -53,7 +53,7 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
         info.setTextColor(Color.WHITE);
         info.setTextSize(18);
         info.setGravity(Gravity.CENTER);
-        info.setBackgroundColor(0xB34A1A45);
+        info.setBackgroundColor(0xB3143D46);
         info.setPadding((int) (16 * d), (int) (18 * d), (int) (16 * d), (int) (18 * d));
         root.addView(info, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
         LinearLayout row = new LinearLayout(this);

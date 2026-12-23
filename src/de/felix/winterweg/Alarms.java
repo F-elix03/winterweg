@@ -84,7 +84,7 @@ public class Alarms extends BroadcastReceiver {
         String ch = id == 1 ? "daily" : "timer";
         n.createNotificationChannel(new NotificationChannel(ch, id == 1 ? "Tägliche Erinnerung" : "Snacklust-Timer", id == 1 ? 3 : 4));
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | IMMUTABLE);
-        n.notify(id, new Notification.Builder(c, ch).setSmallIcon(R.drawable.notify).setColor(0xFFC9184F)
+        n.notify(id, new Notification.Builder(c, ch).setSmallIcon(R.drawable.notify).setColor(0xFF0B7285)
                 .setContentTitle(title).setContentText(text).setContentIntent(open).setAutoCancel(true).build());
     }
 }

@@ -14,7 +14,7 @@ final class Products {
             o.put("code", code);
             HttpURLConnection h = (HttpURLConnection) new URL("https://world.openfoodfacts.org/api/v2/product/" + code
                     + ".json?fields=product_name,product_name_de,brands,nutriments,serving_quantity,product_quantity").openConnection();
-            h.setRequestProperty("User-Agent", "Winterweg/3.0 (Android; https://github.com/F-elix03/winterweg)");
+            h.setRequestProperty("User-Agent", "Winterweg/3.1 (Android; https://github.com/F-elix03/winterweg)");
             h.setConnectTimeout(8000);
             h.setReadTimeout(12000);
             try {
