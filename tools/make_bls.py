@@ -1,9 +1,9 @@
 """Erzeugt data/bls.txt und data/alltag.txt aus der Original-Excel-Datei des BLS 4.0.
 Aufruf: python3 tools/make_bls.py BLS_4_0_Daten_2025_DE.xlsx   (Download: https://www.blsdb.de/download)
-Änderungen am Original: Auswahl von 13 Nährstoffen, Rundung auf 3 gültige Stellen, Werte unter der Nachweisgrenze
+Änderungen am Original: Auswahl von 15 Nährstoffen, Rundung auf 3 gültige Stellen, Werte unter der Nachweisgrenze
 und Spuren als 0, dazu einfache Mischungen aus BLS-Lebensmitteln (Codes mit _)."""
 import sys, openpyxl
-N = ['ENERCC','PROT625','FIBT','FE','MG','CA','K','ZN','ID','FOL','VITB12','VITC','VITD']
+N = ['ENERCC','PROT625','FIBT','FE','MG','CA','K','ZN','ID','FOL','VITB12','VITC','VITD','CHO','FAT']
 ws = openpyxl.load_workbook(sys.argv[1], read_only=True).worksheets[0]
 it = ws.iter_rows(values_only=True); head = [str(h) for h in next(it)]
 col = [next(i for i, h in enumerate(head) if h.split(' ')[0] == n) for n in N]
