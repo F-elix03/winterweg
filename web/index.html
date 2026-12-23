@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="11"><meta name="ww-native" content="2">
+<meta name="ww-version" content="12"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
 <meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt einen Kalorien- und Nährstofftracker, Rezepte, Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
@@ -51,7 +51,8 @@ header{background:var(--sky)}header .in{padding:26px max(5vw,16px) 0;display:fle
 .bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--hit);transition:width .4s}
 @media(max-width:560px){.wide{grid-template-columns:1fr}.wide .act{justify-content:start}}
 </style>
-<main><div data-p="heute"><section class="band"><div class="in"><div class="top"><h2 id="dayname">Heute</h2><div class="act"><button id="prev" aria-label="Vorige Woche">Zurück</button><button id="now">Heute</button><button id="next" aria-label="Nächste Woche">Weiter</button></div></div>
+<main><div data-p="heute"><style>#wask{background:var(--soft)}.wf{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.wf .f{width:120px}#wchart{display:block;width:100%;height:210px;margin-top:14px}#wchart text{font:600 14px Barlow,sans-serif;fill:var(--ink)}</style>
+<section id="wask" class="band" style="padding-block:22px" hidden><div class="in"><h2 id="waskt"></h2><p class="mut" style="margin-top:4px">Am besten morgens nach dem Aufstehen, vor dem Frühstück.</p><form id="wform1" class="wf"><input id="w1" class="f" inputmode="decimal" autocomplete="off" placeholder="z. B. 80,5" aria-label="Gewicht in Kilogramm"><span>kg</span><button class="main">Speichern</button><button type="button" id="wlater">Heute nicht</button></form><p id="wm1" role="status" class="why" style="margin-top:8px"></p></div></section><section class="band"><div class="in"><div class="top"><h2 id="dayname">Heute</h2><div class="act"><button id="prev" aria-label="Vorige Woche">Zurück</button><button id="now">Heute</button><button id="next" aria-label="Nächste Woche">Weiter</button></div></div>
 <div id="week"></div><div id="goals"></div><p id="daysum" class="mut" style="border-top:2px solid var(--line);padding-top:14px"></p></div></section>
 
 <style>#crave{background:#4a1a45;color:#fff}#crave .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center}#clock{font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#crave button{background:#fff;border-color:#fff;color:#4a1a45}#crave p{margin-top:8px}#crave .act{justify-content:start;margin-top:14px}</style>
@@ -118,6 +119,9 @@ summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:fl
 </div><div id="kauf"><section class="band"><div class="in"><div class="top"><h2>Einkaufsliste</h2><button id="shopx">Haken löschen</button></div><p class="mut" style="margin-top:6px">Mengen grob für eine Person</p><div id="xshop"></div><div id="shop"></div></div></section></div></div>
 <div data-p="erfolge" hidden><section class="band top1"><div class="in"><h1>Erfolge</h1></div></section>
 <section class="band"><div class="in"><div id="nums" class="nums"></div></div></section>
+<section class="band" style="background:var(--soft)"><div class="in"><h2>Diese Woche und davor</h2><div id="wkcmp"></div></div></section>
+<section class="band" id="weight"><div class="in"><h2>Gewicht</h2><p id="wtext" style="margin-top:6px"></p><svg id="wchart" role="img" aria-label="Gewichtsverlauf"></svg><form id="wform2" class="wf"><input id="w2" class="f" inputmode="decimal" autocomplete="off" placeholder="z. B. 80,5" aria-label="Gewicht heute in Kilogramm"><span>kg</span><button class="main">Für heute speichern</button></form><p id="wm2" role="status" class="why" style="margin-top:8px"></p><details id="wold"><summary style="font-size:17px">Einträge</summary><div id="wlist"></div></details>
+<p class="mut" style="font-size:15px;margin-top:8px">1 bis 2 kg Schwankung durch Salz, Wasser und Verdauung sind normal. Entscheidend ist der Trend über mehrere Wochen. Für das Gewicht gibt es keine Punkte.</p></div></section>
 <section class="band" style="background:var(--soft)"><div class="in"><h2>Punkte der letzten 14 Tage</h2><p class="mut">Farbige Tage zählen für deine Serie.</p><div id="chart"></div></div></section>
 
 <style>#badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px 28px;margin-top:20px}.bd{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center}.bd svg{width:58px}.bd b{display:block;line-height:1.2}.bd small{font-size:14px;color:var(--mut)}.bd path{fill:var(--line)}.bd.on path{fill:var(--hit)}.bd text{font:700 17px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}.bd.on text{fill:var(--on)}</style>
@@ -128,7 +132,7 @@ summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:fl
 <section id="set" class="band"><div class="in"><h2>Ziele anpassen</h2>
 <div class="row"><span>Gehen pro Tag: <b id="tgt"></b></span><span class="act"><button id="tm" aria-label="Gehziel 5 Minuten senken">−5</button><button id="tp" aria-label="Gehziel 5 Minuten erhöhen">+5</button><button id="ta">Nach Plan</button></span></div>
 <p class="mut">Nach Plan heißt: 20 Minuten bis 27.12., 40 Minuten bis 3.1., danach 45 Minuten.</p>
-<div class="row"><span>Kalorientracker</span><button id="ktog"></button></div><div id="own"></div><form id="add"><input id="newgoal" maxlength="60" placeholder="Eigenes Ziel, z. B. vor 23 Uhr ins Bett" aria-label="Eigenes Ziel"><button class="main">Hinzufügen</button></form>
+<div class="row"><span>Wöchentlich nach dem Gewicht fragen</span><span class="act"><select id="wday" class="f" style="width:auto" aria-label="Wochentag"></select><button id="wtog"></button></span></div><div class="row"><span>Kalorientracker</span><button id="ktog"></button></div><div id="own"></div><form id="add"><input id="newgoal" maxlength="60" placeholder="Eigenes Ziel, z. B. vor 23 Uhr ins Bett" aria-label="Eigenes Ziel"><button class="main">Hinzufügen</button></form>
 <p class="mut" style="margin-top:20px">Bei Schmerzen, Schwindel oder Krankheit pausierst du. Punkte verlierst du dadurch nie.</p></div></section>
 <section id="phone" class="band" style="background:var(--soft)" hidden><div class="in"><h2>Handy und Fitbit</h2>
 <div class="row" style="margin-top:12px"><span><b>Fitbit über Health Connect</b><br><span id="fits" class="mut" aria-live="polite">Noch nicht verbunden.</span></span><span class="act"><button id="fit" class="main">Fitbit verbinden</button><button id="fset">Freigaben</button></span></div>
@@ -311,6 +315,31 @@ function drawE(){$('edt').textContent=E.id?'Gericht bearbeiten':'Eigenes Gericht
   $('ezl').innerHTML=E.z.map((x,i)=>`<div class="row"><span style="flex:1">${esc(x.n)}</span><input class="f" id="eg-${i}" data-i="${i}" type="number" inputmode="numeric" min="1" max="5000" value="${Math.round(x.g)}" aria-label="${esc(x.n)} in Gramm"><span>g</span><button type="button" data-x="${i}" aria-label="${esc(x.n)} entfernen">×</button></div>`).join('');esum()}
 const eh=()=>{const v=$('ez').value.trim();return v?hits(v).slice(0,8):[]};
 function drawX(){const l=conf.xs||[];$('xshop').innerHTML=l.length?`<h3>Für deine Rezepte</h3><div class="shop">${l.map((x,i)=>`<label><input type="checkbox" id="xs-${i}" data-xs="${i}" ${x.ok?'checked':''} ${ready?'':'disabled'}><span>${num(x.g)} g ${esc(x.n)}</span></label>`).join('')}</div><button id="xclr" style="margin-top:8px" ${l.some(x=>x.ok)?'':'disabled'}>Erledigte entfernen</button>`:''}
+// ---- Gewicht: conf.wt = {Datum: kg}, conf.wd = Wochentag der Abfrage, conf.woff = aus
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],kg=n=>n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}),gap=(a,b)=>Math.round((dat(b)-dat(a))/864e5),wks=()=>Object.keys(conf.wt||{}).sort();
+let wsure='';
+const wdue=()=>{if(conf.woff||conf.ws===today)return false;const k=wks(),l=k[k.length-1];if(!l)return true;const wd=conf.wd??6,due=plus(today,-((dat(today).getDay()-wd+7)%7));return gap(l,due)>=5};
+// Ausgleichsgerade über die letzten 8 Wochen, Ergebnis in kg pro Woche
+function wtrend(){const k=wks().filter(x=>gap(x,today)<=56);if(k.length<3||gap(k[0],k[k.length-1])<14)return null;const X=k.map(x=>gap(k[0],x)/7),Y=k.map(x=>conf.wt[x]),mx=X.reduce((a,b)=>a+b)/X.length,my=Y.reduce((a,b)=>a+b)/Y.length;return X.reduce((a,x,i)=>a+(x-mx)*(Y[i]-my),0)/X.reduce((a,x)=>a+(x-mx)**2,0)}
+function saveW(inp,msg){if(!ready)return;const v=Math.round(parseFloat(String($(inp).value).replace(',','.'))*10)/10,k=wks(),l=conf.wt?.[k[k.length-1]];if(!(v>=35&&v<=250)){$(msg).textContent='Gib dein Gewicht in Kilogramm ein, z. B. 80,5.';return}
+  if(l&&Math.abs(v-l)>5&&wsure!==inp+v){wsure=inp+v;$(msg).textContent=`Das sind ${kg(Math.abs(v-l))} kg Unterschied zum letzten Mal. Stimmt das? Dann speichere noch einmal.`;return}
+  wsure='';conf.wt={...conf.wt,[today]:v};if(conf.kc)conf.kc={...conf.kc,w:v};$(inp).value='';saveConf();$('wm2').textContent='Gespeichert.'+(conf.kc?' Dein Kalorienziel rechnet jetzt mit diesem Wert.':'')}
+function drawW(){const k=wks(),n=k.length,l=k[n-1],w=conf.wt||{},t=wtrend(),h=conf.kc?.h;$('wask').hidden=!ready||!wdue();$('waskt').textContent=n?'Zeit für dein Wochengewicht':'Magst du dein Startgewicht eintragen?';
+  $('weight').hidden=!!conf.woff&&!n;$('wtog').textContent=conf.woff?'Einschalten':'Ausschalten';$('wtog').disabled=!ready;$('wday').hidden=!!conf.woff;if(!$('wday').options.length)$('wday').innerHTML=[1,2,3,4,5,6,0].map(i=>`<option value="${i}">${WD[i]}</option>`).join('');$('wday').value=conf.wd??6;
+  let x='Trag einmal pro Woche dein Gewicht ein, dann siehst du hier den Verlauf.';
+  if(n===1)x=`Startwert: ${kg(w[l])} kg. Nach drei Einträgen über mindestens zwei Wochen zeige ich dir einen Trend.`;
+  else if(n>1){const d=w[l]-w[k[0]];x=`Zuletzt ${kg(w[l])} kg, ${Math.abs(d)<.05?'unverändert':kg(Math.abs(d))+' kg '+(d<0?'weniger':'mehr')} seit dem ${dat(k[0]).toLocaleDateString('de-DE',{day:'numeric',month:'long'})}. `;
+    x+=t===null?'Für einen Trend fehlen noch Einträge.':Math.abs(t)<.15?'Dein Gewicht ist im Moment stabil.':`Im Trend ${kg(Math.abs(t))} kg ${t<0?'weniger':'mehr'} pro Woche.`;
+    if(t!==null&&t<-w[l]*.01)x+=' Das ist schneller als sinnvoll. Iss ruhig etwas mehr, und sprich mit deiner Ärztin oder deinem Arzt, wenn du nicht so schnell abnehmen wolltest.';
+    else if(t!==null&&t<-.15&&t>-.75)x+=' Das ist ein gutes, gesundes Tempo.'}
+  if(l&&h&&w[l]/(h/100)**2<20)x+=' Weiter abnehmen musst du bei deiner Größe nicht.';
+  $('wtext').textContent=x;$('wold').hidden=!n;$('wlist').innerHTML=[...k].reverse().slice(0,60).map(d=>`<div class="row"><span>${dat(d).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}: <b>${kg(w[d])} kg</b></span><button data-wx="${d}" aria-label="Eintrag löschen">×</button></div>`).join('');
+  const mon=plus(today,-((dat(today).getDay()+6)%7)),sumW=(from,f)=>[0,1,2,3,4,5,6].reduce((a,i)=>a+f(plus(from,i)),0),pv=plus(mon,-7),R=[['Punkte',pts],['Gehminuten',wm],['Geschaffte Tage',x=>good(x)?1:0]];
+  $('wkcmp').innerHTML=R.map(([n,f])=>`<div class="row"><span>${n}</span><span><b style="font-size:22px">${num(sumW(mon,f))}</b> <span class="mut">Vorwoche ${num(sumW(pv,f))}</span></span></div>`).join('')+'<p class="mut" style="font-size:15px">Die aktuelle Woche läuft noch bis Sonntag.</p>';drawWC()}
+function drawWC(){const v=$('wchart'),k=wks().slice(-16),w=conf.wt||{},W=v.clientWidth;v.style.display=k.length<2?'none':'block';if(k.length<2||!W)return;const H=210,ys=k.map(x=>w[x]),lo=Math.min(...ys)-1,hi=Math.max(...ys)+1,x=d=>16+gap(k[0],d)/Math.max(1,gap(k[0],k[k.length-1]))*(W-48),y=z=>30+(hi-z)/(hi-lo)*(H-72),P=k.map(d=>[x(d),y(w[d])]);
+  v.setAttribute('viewBox',`0 0 ${W} ${H}`);const f=k[0],l=k[k.length-1],df=d=>dat(d).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+  v.innerHTML=`<path d="M16 ${H-34}H${W-16}" stroke="var(--line)" stroke-width="2"/><path d="M${P.map(q=>q.join(' ')).join('L')}" fill="none" stroke="var(--hit)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--bg)" stroke="var(--hit)" stroke-width="3"/>`).join('')}<text x="8" y="${P[0][1]-13}">${kg(w[f])}</text><text x="${W-6}" y="${P[P.length-1][1]-13}" text-anchor="end">${kg(w[l])} kg</text><text x="8" y="${H-12}">${df(f)}</text><text x="${W-8}" y="${H-12}" text-anchor="end">${df(l)}</text>`}
+const wro=new ResizeObserver(()=>drawWC());wro.observe($('wchart').parentNode);
 let nview='tag';
 function drawN(){const a=[...Array(7)].map((_,i)=>plus(sel,-i)),full=a.filter(k=>k<=today&&sumK(k,'k')>=1000),wk=nview==='woche',ks=wk?full:[sel],q=conf.kc,fm=n=>n.toLocaleString('de-DE',{maximumFractionDigits:n<10?1:0});
   $('n-tag').setAttribute('aria-pressed',!wk);$('n-woche').setAttribute('aria-pressed',wk);
@@ -362,7 +391,7 @@ function draw(){
   $('tgt').textContent=goalMin(today)+' Minuten'+(conf.walk?'':' (nach Plan)');for(const i of['tm','tp','ta'])$(i).disabled=!ready;
   if(A){$('sgo').textContent=stepGoal().toLocaleString('de-DE');$('rems').textContent=conf.rem?'Täglich um '+conf.rem+' Uhr':'Aus';$('remoff').hidden=!conf.rem;$('fit').textContent=hc?'Jetzt abrufen':'Fitbit verbinden'}
   $('own').innerHTML=(conf.own||[]).map(g=>`<div><span>${esc(g.t)}</span><button id="x-${esc(g.id)}" data-x="${esc(g.id)}">Entfernen</button></div>`).join('');
-  drawK();
+  drawK();drawW();
   if(foc&&document.activeElement?.id!==foc)$(foc)?.focus({preventScroll:true})}
 
 $('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;edit(d=>{if(s.t)d.done[s.t]=!d.done[s.t];if(s.m)d.min=Math.max(0,Math.min(600,(d.min||0)+ +s.m));if(s.e)d.meals=(d.meals||0)>=+s.e?+s.e-1:+s.e})});
@@ -400,6 +429,9 @@ $('pcopy').onclick=async()=>{const f=$('prof');let ok=false;try{f.focus();f.setS
   $('pmsg').textContent=ok?'Kopiert. Füg es jetzt im Chat ein.':'Kopieren hat nicht geklappt. Halte den Text gedrückt und kopier ihn von Hand.'};
 $('xshop').addEventListener('change',e=>{const i=e.target.dataset.xs;if(i!=null&&ready){conf.xs=conf.xs.map((x,j)=>j===+i?{...x,ok:e.target.checked}:x);saveConf()}});
 $('xshop').addEventListener('click',e=>{if(e.target.id==='xclr'&&ready){conf.xs=conf.xs.filter(x=>!x.ok);saveConf()}});
+$('wform1').onsubmit=e=>{e.preventDefault();saveW('w1','wm1')};$('wform2').onsubmit=e=>{e.preventDefault();saveW('w2','wm2')};
+$('wlater').onclick=()=>{if(ready){conf.ws=today;saveConf()}};$('wtog').onclick=()=>{if(ready){conf.woff=!conf.woff;conf.ws='';saveConf()}};$('wday').onchange=e=>{if(ready){conf.wd=+e.target.value;saveConf()}};
+$('wlist').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.wx;if(d&&ready){const w={...conf.wt};delete w[d];conf.wt=w;saveConf()}});
 $('n-tag').onclick=()=>{nview='tag';drawN()};$('n-woche').onclick=()=>{nview='woche';drawN()};
 $('kprev').onclick=()=>{sel=plus(sel,-1);draw()};$('knext').onclick=()=>{if(sel<today)sel=plus(sel,1);draw()};
 $('kq').addEventListener('input',drawHits);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.dataset.c?byCode(b.dataset.c):pick(hits()[+b.dataset.i])});
