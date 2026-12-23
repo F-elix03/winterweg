@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="ww-version" content="5"><meta name="ww-native" content="2">
+<meta name="ww-version" content="6"><meta name="ww-native" content="2">
 <title>Mein Winterweg</title>
-<meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
+<meta name="claude:search" content="Interaktive Ziele-App auf Deutsch mit vier Seiten: Auf „Heute“ hakt man Gewohnheiten ab und wandert auf einen verschneiten Gipfel, „Essen“ zeigt einen Kalorientracker, Wochenplan, Snack-Alternativen und Einkaufsliste, „Erfolge“ Punkte, Diagramm und Abzeichen, „Einstellungen“ eigene Ziele. Habit-Tracker in Pfirsich, Pflaume und Himbeere.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#241022);--ink:light-dark(#3a1236,#fdeee8);--mut:light-dark(#75506f,#d0aac6);--line:light-dark(#e6d3e0,#573350);--sky:light-dark(#ffc2a6,#5a2150);--soft:light-dark(#fff0e8,#351a32);--hit:light-dark(#c9184f,#ff7d9f);--on:light-dark(#fff,#2b0d22)}
@@ -72,12 +72,31 @@ h3{font-size:19px;margin:20px 0 6px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px}.nums b{display:block;font-size:44px;line-height:1.05;color:var(--hit)}
 #chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;margin-top:18px}#chart div{display:grid;justify-items:center;font-size:13px;line-height:1.5}#chart i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--line)}#chart .ok i{background:var(--hit)}
 </style>
-<div data-p="essen" hidden><section class="band top1"><div class="in"><h1>Essen</h1></div></section>
+<div data-p="essen" hidden><section class="band top1"><div class="in"><h1>Essen</h1><div id="seg" class="seg"><button id="v-kal" data-v="kal">Kalorien</button><button id="v-plan" data-v="plan">Plan</button><button id="v-kauf" data-v="kauf">Einkauf</button></div></div></section>
+<style>
+.seg{display:flex;gap:6px;margin-top:14px}.seg button{flex:1;padding:6px 8px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big{font-size:56px;font-weight:700;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}.big small{font-size:20px;font-weight:500;color:var(--mut)}
+.zone{position:relative;height:18px;border-radius:9px;background:var(--line);margin:14px 0 8px;overflow:hidden}.zone i{position:absolute;inset:0 auto 0 0;background:var(--hit)}.zone u{position:absolute;top:0;bottom:0;border-inline:3px solid var(--ink)}
+.f{min-height:46px;width:100%;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px}
+#hits button,#recent button{text-align:left}#hits{display:grid;margin-top:8px}#hits button{border-width:0 0 2px;border-radius:0;display:flex;justify-content:space-between;gap:12px;font-weight:500;padding:10px 2px}
+#recent{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#pick{border:2px solid var(--hit);border-radius:12px;padding:16px;margin-top:14px}
+.mealg{padding:12px 0;border-top:2px solid var(--line)}.mealg .row{padding:4px 0}.mealg button{min-width:44px;padding:0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.two label{display:grid;gap:4px;font-size:15px}
+summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto;font-size:26px}details[open]>summary::after{content:"–"}
+</style>
+<div id="kal"><section class="band"><div class="in"><div class="top"><h2 id="kday"></h2><div class="act"><button id="kprev" aria-label="Vorheriger Tag">Zurück</button><button id="knext" aria-label="Nächster Tag">Weiter</button></div></div>
+<div id="ksum"></div><div id="klist" style="margin-top:20px"></div></div></section>
+<section class="band" style="background:var(--soft)"><div class="in"><h2>Essen eintragen</h2><div id="kmeal" class="seg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+<input id="kq" class="f" style="margin-top:12px" type="search" autocomplete="off" placeholder="Suchen, z. B. Vollkornbrot" aria-label="Lebensmittel suchen"><div id="hits"></div><div id="recent"></div>
+<div id="pick" hidden><b id="pname" style="font-size:20px"></b><p id="pinfo" class="mut"></p><label style="display:block;margin-top:10px">Menge in Gramm oder ml<input id="pg" class="f" type="number" inputmode="numeric" min="1" max="3000"></label><div id="pport" class="act" style="justify-content:start;margin-top:10px"></div><p id="pk" style="font-weight:700;font-size:20px;margin:12px 0"></p><div class="act" style="justify-content:start"><button id="padd" class="main">Eintragen</button><button id="pno">Abbrechen</button></div></div>
+<details id="kown" style="margin-top:16px"><summary>Selbst eingeben</summary><p class="mut">Für alles, was nicht in der Liste steht. Die Werte findest du auf der Packung.</p><form id="kform"><div class="two"><label style="grid-column:1/-1">Name<input id="on" class="f" maxlength="50" required></label><label>kcal pro 100 g<input id="ok" class="f" type="number" inputmode="decimal" min="0" max="900" step="any" required></label><label>Eiweiß pro 100 g<input id="op" class="f" type="number" inputmode="decimal" min="0" max="100" step="any"></label></div><button class="main" style="margin-top:12px">Weiter zur Menge</button></form></details></div></section>
+<section class="band"><div class="in"><details id="kgoal"><summary>Tagesziel berechnen</summary><form id="gform"><div class="two"><label>Geschlecht<select id="gs" class="f"><option value="">Bitte wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></label><label>Alter<input id="ga" class="f" type="number" inputmode="numeric" min="14" max="100" required></label><label>Größe in cm<input id="gh" class="f" type="number" inputmode="numeric" min="130" max="220" required></label><label>Gewicht in kg<input id="gw" class="f" type="number" inputmode="decimal" min="35" max="250" step="any" required></label><label>Alltag<select id="gp" class="f"><option value="1.45">viel sitzen</option><option value="1.6">sitzen und gehen</option><option value="1.8">viel auf den Beinen</option></select></label><label>Ziel<select id="gm" class="f"><option value="ab">leicht abnehmen</option><option value="halt">Gewicht halten</option></select></label></div><div class="act" style="justify-content:start;margin-top:14px"><button class="main">Berechnen</button><button type="button" id="gdel">Ziel löschen</button></div></form><p id="gres" aria-live="polite" style="margin-top:12px"></p></details>
+<p class="mut" style="margin-top:14px;font-size:15px">Alle Angaben sind Richtwerte und bleiben auf deinem Gerät oder in deinem Konto. Bei Vorerkrankungen, Schwangerschaft oder Stillzeit klär dein Ziel ärztlich ab. Wenn dich das Zählen stresst, lass es weg: Deine Punkte hängen nicht davon ab. Ausschalten kannst du es unter „Einstellungen“.</p></div></section></div>
+<div id="plan">
 <style>#food{background:var(--soft)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin:18px 0 0}dt{color:var(--mut)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}</style>
 <section id="food" class="band"><div class="in"><h2><span id="fday"></span></h2><dl id="meals"></dl></div></section>
 <section class="band"><div class="in"><h2>Deine Woche</h2><p class="mut" style="margin:6px 0 14px">Vorschläge, die du frei tauschen kannst. „Doppelt“ heißt: Der Rest ist das nächste Mittagessen.</p><div id="wkplan"></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="in"><h2 style="margin-bottom:14px">Statt aus Langeweile zu snacken</h2><div id="swaps"></div></div></section>
-<section class="band"><div class="in"><div class="top"><h2>Einkaufsliste</h2><button id="shopx">Haken löschen</button></div><p class="mut" style="margin-top:6px">Mengen grob für eine Person</p><div id="shop"></div></div></section></div>
+</div><div id="kauf"><section class="band"><div class="in"><div class="top"><h2>Einkaufsliste</h2><button id="shopx">Haken löschen</button></div><p class="mut" style="margin-top:6px">Mengen grob für eine Person</p><div id="shop"></div></div></section></div></div>
 <div data-p="erfolge" hidden><section class="band top1"><div class="in"><h1>Erfolge</h1></div></section>
 <section class="band"><div class="in"><div id="nums" class="nums"></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="in"><h2>Punkte der letzten 14 Tage</h2><p class="mut">Farbige Tage zählen für deine Serie.</p><div id="chart"></div></div></section>
@@ -90,7 +109,7 @@ h3{font-size:19px;margin:20px 0 6px}
 <section id="set" class="band"><div class="in"><h2>Ziele anpassen</h2>
 <div class="row"><span>Gehen pro Tag: <b id="tgt"></b></span><span class="act"><button id="tm" aria-label="Gehziel 5 Minuten senken">−5</button><button id="tp" aria-label="Gehziel 5 Minuten erhöhen">+5</button><button id="ta">Nach Plan</button></span></div>
 <p class="mut">Nach Plan heißt: 20 Minuten bis 27.12., 40 Minuten bis 3.1., danach 45 Minuten.</p>
-<div id="own"></div><form id="add"><input id="newgoal" maxlength="60" placeholder="Eigenes Ziel, z. B. vor 23 Uhr ins Bett" aria-label="Eigenes Ziel"><button class="main">Hinzufügen</button></form>
+<div class="row"><span>Kalorientracker</span><button id="ktog"></button></div><div id="own"></div><form id="add"><input id="newgoal" maxlength="60" placeholder="Eigenes Ziel, z. B. vor 23 Uhr ins Bett" aria-label="Eigenes Ziel"><button class="main">Hinzufügen</button></form>
 <p class="mut" style="margin-top:20px">Bei Schmerzen, Schwindel oder Krankheit pausierst du. Punkte verlierst du dadurch nie.</p></div></section>
 <section id="phone" class="band" style="background:var(--soft)" hidden><div class="in"><h2>Handy und Fitbit</h2>
 <div class="row" style="margin-top:12px"><span><b>Fitbit über Health Connect</b><br><span id="fits" class="mut" aria-live="polite">Noch nicht verbunden.</span></span><span class="act"><button id="fit" class="main">Fitbit verbinden</button><button id="fset">Freigaben</button></span></div>
@@ -146,6 +165,152 @@ const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const row=(g,d)=>`<div class="goal"><div><b>${esc(g.t)}</b><span class="mut">${esc(g.s||'')}</span></div><button id="t-${esc(g.id)}" data-t="${esc(g.id)}" class="tick ${d.done?.[g.id]?'on':''}" aria-pressed="${!!d.done?.[g.id]}" aria-label="${esc(g.t)}">${tick}</button></div>`;
 
 const meter=(t,u,q)=>`<div class="goal"><div><b>${t}</b><span class="mut">${u}</span></div><span class="tick ${q>=1?'on':''}" style="border:2px solid ${q>=1?'var(--hit)':'var(--line)'}">${tick}</span><div class="bar"><i style="width:${Math.min(100,q*100)}%"></i></div></div>`;
+// ---- Kalorientracker: Name|kcal je 100 g|Eiweiß je 100 g|Portion in g|Portionsname (gerundete Richtwerte)
+const FD=`Haferflocken|370|13|50|Portion
+Müsli, ungesüßt|360|11|50|Portion
+Knuspermüsli|450|9|50|Portion
+Cornflakes|375|7|40|Portion
+Vollkornbrot|215|7|50|Scheibe
+Mischbrot|230|7|45|Scheibe
+Toastbrot|265|8|25|Scheibe
+Brötchen|270|9|55|Stück
+Vollkornbrötchen|240|9|65|Stück
+Laugenbrezel|290|9|80|Stück
+Croissant|410|8|60|Stück
+Knäckebrot|340|10|12|Scheibe
+Butter|740|1|10|Teelöffel
+Margarine|710|0|10|Teelöffel
+Olivenöl oder Rapsöl|890|0|10|Esslöffel
+Marmelade|250|0|20|Esslöffel
+Honig|305|0|15|Esslöffel
+Nuss-Nougat-Creme|540|6|20|Esslöffel
+Erdnussmus|610|26|20|Esslöffel
+Ei, gekocht|140|12|55|Stück
+Rührei|170|11|120|Portion
+Skyr|63|11|150|Portion
+Magerquark|68|12|150|Portion
+Kräuterquark|100|9|100|Portion
+Naturjoghurt 1,5 %|48|4|150|Portion
+Naturjoghurt 3,5 %|65|4|150|Portion
+Fruchtjoghurt|95|3.5|150|Becher
+Hüttenkäse|95|12|100|Portion
+Gouda|355|24|30|Scheibe
+Mozzarella|250|18|60|halbe Kugel
+Feta|265|16|50|Portion
+Frischkäse|250|6|20|Portion
+Milch 1,5 %|47|3.4|200|Glas
+Milch 3,5 %|65|3.4|200|Glas
+Haferdrink|45|1|200|Glas
+Kochschinken|110|20|20|Scheibe
+Salami|370|22|10|Scheibe
+Leberwurst|300|15|25|Portion
+Hähnchenbrust, gebraten|150|30|150|Portion
+Putenschnitzel, natur|140|29|150|Portion
+Schnitzel, paniert|240|18|170|Stück
+Hackfleisch gemischt, gebraten|270|24|125|Portion
+Rindersteak|170|28|180|Portion
+Schweinebraten|210|27|150|Portion
+Bratwurst|290|13|120|Stück
+Leberkäse|290|13|120|Scheibe
+Wiener Würstchen|270|13|50|Stück
+Frikadelle|240|16|100|Stück
+Gans, gebraten|310|24|150|Portion
+Lachs, gegart|210|22|125|Filet
+Thunfisch im eigenen Saft|110|25|130|Dose
+Fischstäbchen|210|13|30|Stück
+Tofu, natur|130|14|100|Portion
+Linsen, gekocht|110|9|150|Portion
+Kidneybohnen|105|8|125|halbe Dose
+Kichererbsen|130|7|125|halbe Dose
+Mais|85|3|70|Portion
+Kartoffeln, gekocht|73|2|200|Portion
+Bratkartoffeln|150|3|200|Portion
+Kartoffelpüree|90|2|200|Portion
+Pommes|290|4|150|Portion
+Klöße|110|2|100|Stück
+Spätzle, gekocht|160|6|200|Portion
+Reis, gekocht|130|2.7|180|Portion
+Nudeln, gekocht|155|5.5|200|Portion
+Vollkornnudeln, gekocht|145|6|200|Portion
+Tomatensoße|50|1.5|150|Portion
+Bolognesesoße|110|8|150|Portion
+Brokkoli|34|3|150|Portion
+Karotte|38|1|80|Stück
+Paprika|32|1|150|Stück
+Gurke|13|1|150|Portion
+Tomate|18|1|80|Stück
+Blattsalat ohne Dressing|14|1|80|Portion
+Salatdressing|300|1|25|Portion
+Gemüsepfanne ohne Soße|45|2|250|Portion
+Rotkohl|60|1|150|Portion
+Sauerkraut|20|1|150|Portion
+Linsensuppe|75|5|400|Teller
+Chili mit Bohnen und Mais|85|5|400|Teller
+Chili con Carne|110|8|400|Teller
+Gemüsesuppe|35|1.5|350|Teller
+Hähnchen-Gemüse-Pfanne mit Reis|110|9|450|Teller
+Nudeln mit Tomatensoße und Thunfisch|120|8|400|Teller
+Lasagne|140|7|350|Portion
+Pizza Margherita|250|10|350|ganze Pizza
+Pizza Salami|270|11|350|ganze Pizza
+Döner im Brot|215|11|400|Stück
+Burger|250|13|200|Stück
+Apfel|54|0.3|150|Stück
+Banane|93|1|120|Stück
+Orange|47|1|150|Stück
+Mandarine|50|0.7|60|Stück
+Beeren|42|1|100|Portion
+Trauben|70|0.7|100|Portion
+Nüsse|620|18|25|Handvoll
+Chips|540|6|30|Schale
+Salzstangen|350|10|30|Portion
+Popcorn, süß|430|7|30|Portion
+Vollmilchschokolade|540|8|20|Riegel
+Dunkle Schokolade|560|9|20|2 Stück
+Gummibärchen|340|6|25|Handvoll
+Plätzchen|490|6|10|Stück
+Lebkuchen|400|6|40|Stück
+Stollen|400|6|60|Scheibe
+Kuchen|350|5|100|Stück
+Eis|200|3.5|60|Kugel
+Wasser oder Tee, ungesüßt|0|0|250|Glas
+Kaffee, schwarz|2|0|200|Tasse
+Cappuccino|35|2|200|Tasse
+Cola oder Limo|42|0|330|Dose
+Cola Zero|0|0|330|Dose
+Apfelschorle|25|0|300|Glas
+Orangensaft|43|0.7|200|Glas
+Bier|42|0.5|500|Flasche
+Bier, alkoholfrei|25|0.4|500|Flasche
+Wein|80|0|200|Glas
+Glühwein|95|0|200|Tasse
+Proteinriegel|360|32|50|Riegel
+Proteinpulver|385|78|30|Portion`.split('\n').map(l=>{const[n,k,p,g,u]=l.split('|');return{n,k:+k,p:+p,g:+g,u}});
+const MEAL=['Frühstück','Mittagessen','Abendessen','Snacks'],num=n=>Math.round(n).toLocaleString('de-DE'),norm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const sumK=(k,f)=>(day(k).eat||[]).reduce((a,x)=>a+x[f],0);
+let view='kal',cur=null,mealSel=(h=>h<11?0:h<15?1:h<17?3:2)(new Date().getHours());
+// Ziel: Grundumsatz nach Mifflin-St Jeor mal Aktivität, höchstens 400 kcal weniger, nie unter dem Grundumsatz
+function goalK(q=conf.kc){if(!q)return null;const w=+q.w,h=+q.h,a=+q.a,bmr=10*w+6.25*h-5*a+(q.s==='m'?5:-161),hold=bmr*q.p,bmi=w/(h/100)**2,why=a<18?'Unter 18 rechnet die App nur mit „Gewicht halten“.':bmi<20?'Bei deiner Größe und deinem Gewicht wäre Abnehmen nicht sinnvoll, deshalb rechnet die App mit „Gewicht halten“.':'';
+  const low=Math.max(bmr,q.s==='m'?1500:1200),t=q.m==='ab'&&!why?Math.min(hold,Math.max(low,hold-400)):hold,z=n=>Math.round(n/50)*50;return{t:z(t),hold:z(hold),why:q.m==='ab'?why:''}}
+const hits=()=>{const q=norm($('kq').value.trim());if(!q)return[];const w=q.split(/\s+/);return[...(conf.my||[]),...FD].filter(f=>w.every(x=>norm(f.n).includes(x))).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)).slice(0,8)};
+function drawHits(){const l=hits(),q=$('kq').value.trim();$('hits').innerHTML=l.map((f,i)=>`<button type="button" id="h-${i}" data-i="${i}"><span>${esc(f.n)}</span><span class="mut">${num(f.k)} kcal je 100 g</span></button>`).join('')+(q&&!l.length?'<p class="mut">Nichts gefunden. Trag es unten bei „Selbst eingeben“ ein.</p>':'')}
+function recents(){const m=new Map();for(const k of Object.keys(days).sort().reverse()){for(const x of [...(days[k].eat||[])].reverse())if(!m.has(x.n))m.set(x.n,x);if(m.size>=6)break}return[...m.values()].slice(0,6)}
+const per=x=>({n:x.n,k:x.k/x.g*100,p:x.p/x.g*100,g:x.g,u:'wie zuletzt'});
+function pick(f){cur=f;$('pick').hidden=false;$('pname').textContent=f.n;$('pinfo').textContent=`${num(f.k)} kcal und ${(+f.p).toLocaleString('de-DE',{maximumFractionDigits:1})} g Eiweiß je 100 g`;$('pg').value=Math.round(f.g||100);
+  $('pport').innerHTML=(f.g?[[.5,'½ '+f.u],[1,'1 '+f.u],[2,'2 × '+f.u]]:[[1,'100 g'],[2,'200 g']]).map(([q,t],i)=>`<button type="button" id="q-${i}" data-g="${Math.round((f.g||100)*q)}">${esc(f.u==='wie zuletzt'?(q===1?'wie zuletzt':q===2?'doppelt':'halb'):t)}</button>`).join('');calc();$('pick').scrollIntoView({block:'center'})}
+const grams=()=>Math.max(0,Math.min(3000,+$('pg').value||0));
+const calc=()=>{$('pk').textContent=cur?num(cur.k*grams()/100)+' kcal':'';$('padd').disabled=!grams()||!ready};
+const unpick=()=>{cur=null;$('pick').hidden=true;$('kq').value='';drawHits()};
+function drawK(){const on=!conf.koff;$('v-kal').hidden=!on;if(!on&&view==='kal')view='plan';for(const v of['kal','plan','kauf']){$(v).hidden=v!==view;$('v-'+v).setAttribute('aria-pressed',v===view)}$('ktog').textContent=on?'Ausschalten':'Einschalten';$('ktog').disabled=!ready;
+  const eat=day(sel).eat||[],k=sumK(sel,'k'),pr=sumK(sel,'p'),g=goalK();
+  $('kday').textContent=sel===today?'Heute':dat(sel).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});$('knext').disabled=sel>=today;
+  const l7=[...Array(7)].map((_,i)=>plus(today,-1-i)).filter(x=>day(x).eat?.length),av=l7.length>1?l7.reduce((a,x)=>a+sumK(x,'k'),0)/l7.length:0;
+  const mx=g?g.t*1.35:1;
+  $('ksum').innerHTML=`<div class="big">${num(k)} <small>${g?`von etwa ${num(g.t)} kcal`:'kcal'}</small></div>`+(g?`<div class="zone" role="img" aria-label="${num(k)} von etwa ${num(g.t)} Kilokalorien"><i style="width:${Math.min(100,k/mx*100)}%"></i><u style="left:${(g.t-150)/mx*100}%;width:${300/mx*100}%"></u></div><p>${!eat.length?'Noch nichts eingetragen.':k<g.t-150?`Noch etwa ${num(g.t-k)} kcal bis zu deinem Ziel.`:k<=g.t+150?'Du bist in deinem Zielbereich.':'Etwas mehr als geplant. Das ist kein Problem, iss bei der nächsten Mahlzeit normal weiter.'}</p>`:'<p class="mut">Ein Tagesziel kannst du dir unten berechnen lassen.</p>')+`<p class="mut">${num(pr)} g Eiweiß${av?`, Schnitt der letzten Tage: ${num(av)} kcal`:''}</p>`;
+  $('klist').innerHTML=MEAL.map((m,i)=>{const l=eat.filter(x=>x.m===i);return l.length?`<div class="mealg"><div class="row"><b>${m}</b><b>${num(l.reduce((a,x)=>a+x.k,0))} kcal</b></div>${l.map(x=>`<div class="row"><span>${esc(x.n)} <span class="mut">${num(x.g)} g, ${num(x.k)} kcal</span></span><button id="r-${esc(x.id)}" data-r="${esc(x.id)}" aria-label="${esc(x.n)} löschen">×</button></div>`).join('')}</div>`:''}).join('');
+  $('kmeal').innerHTML=MEAL.map((m,i)=>`<button type="button" id="km-${i}" data-m="${i}" aria-pressed="${i===mealSel}">${m}</button>`).join('');
+  $('recent').innerHTML=(recents().length?'<span class="mut" style="flex-basis:100%">Zuletzt gegessen</span>':'')+recents().map((x,i)=>`<button type="button" id="z-${i}" data-z="${i}">${esc(x.n)}</button>`).join('');
+  $('gdel').hidden=!g;$('gres').innerHTML=g?`Dein Ziel: <b>etwa ${num(g.t)} kcal am Tag</b>. Dein Gewicht hältst du mit rund ${num(g.hold)} kcal.${g.why?' '+g.why:''} Das ist eine Schätzung, dein echter Bedarf kann einige Hundert kcal abweichen. Bewegung ist im Alltag schon eingerechnet.`:''}
 function draw(){
   const foc=document.activeElement?.id,d=day(sel),st=stats(),T=tar(sel),m=wm(sel),me=d.meals||0;
   const nx=STOPS.find(s=>s[0]>st.p);
@@ -177,6 +342,7 @@ function draw(){
   $('tgt').textContent=goalMin(today)+' Minuten'+(conf.walk?'':' (nach Plan)');for(const i of['tm','tp','ta'])$(i).disabled=!ready;
   if(A){$('sgo').textContent=stepGoal().toLocaleString('de-DE');$('rems').textContent=conf.rem?'Täglich um '+conf.rem+' Uhr':'Aus';$('remoff').hidden=!conf.rem;$('fit').textContent=hc?'Jetzt abrufen':'Fitbit verbinden'}
   $('own').innerHTML=(conf.own||[]).map(g=>`<div><span>${esc(g.t)}</span><button id="x-${esc(g.id)}" data-x="${esc(g.id)}">Entfernen</button></div>`).join('');
+  drawK();
   if(foc&&document.activeElement?.id!==foc)$(foc)?.focus({preventScroll:true})}
 
 $('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;edit(d=>{if(s.t)d.done[s.t]=!d.done[s.t];if(s.m)d.min=Math.max(0,Math.min(600,(d.min||0)+ +s.m));if(s.e)d.meals=(d.meals||0)>=+s.e?+s.e-1:+s.e})});
@@ -184,6 +350,20 @@ $('week').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('swaps').innerHTML=SWAP.map(([a,b])=>`<div class="sw"><b>${a}</b><span>${b}</span></div>`).join('');
 $('shop').addEventListener('change',e=>{const k=e.target.dataset.s;if(k&&ready){conf.shop={...conf.shop,[k]:e.target.checked};saveConf()}});
 $('shopx').onclick=()=>{if(ready){conf.shop={};saveConf()}};
+$('seg').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){view=v;drawK();$('v-'+v).focus({preventScroll:true})}});
+$('kprev').onclick=()=>{sel=plus(sel,-1);draw()};$('knext').onclick=()=>{if(sel<today)sel=plus(sel,1);draw()};
+$('kq').addEventListener('input',drawHits);$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits()[+b.dataset.i])});
+$('recent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(per(recents()[+b.dataset.z]))});
+$('kmeal').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mealSel=+b.dataset.m;draw()}});
+$('pport').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('pg').value=b.dataset.g;calc()}});$('pg').addEventListener('input',calc);$('pno').onclick=unpick;
+$('padd').onclick=()=>{const g=grams();if(!cur||!g||!ready)return;const f=cur;edit(d=>{d.eat=[...(d.eat||[]),{id:Date.now().toString(36),m:mealSel,n:f.n,g,k:Math.round(f.k*g/100),p:Math.round(f.p*g/10)/10}]});unpick();$('kday').scrollIntoView({block:'center'})};
+$('klist').addEventListener('click',e=>{const x=e.target.closest('button')?.dataset.r;if(x)edit(d=>{d.eat=d.eat.filter(y=>y.id!==x)})});
+const val=i=>+String($(i).value).replace(',','.');
+$('kform').onsubmit=e=>{e.preventDefault();if(!ready)return;const f={n:$('on').value.trim(),k:val('ok')||0,p:val('op')||0,g:0,u:''};if(!f.n)return;conf.my=[f,...(conf.my||[]).filter(x=>x.n!==f.n)].slice(0,60);saveConf();e.target.reset();$('kown').open=false;pick(f)};
+$('gform').onsubmit=e=>{e.preventDefault();if(!ready)return;if(!$('gs').value){$('gres').textContent='Bitte wähle noch das Geschlecht, die Formel braucht es.';return}conf.kc={s:$('gs').value,a:val('ga'),h:val('gh'),w:val('gw'),p:+$('gp').value,m:$('gm').value};saveConf()};
+$('gdel').onclick=()=>{conf.kc=null;$('gform').reset();saveConf()};
+$('kgoal').addEventListener('toggle',()=>{const q=conf.kc;if(q&&$('kgoal').open&&!$('ga').value)for(const[i,v]of[['gs',q.s],['ga',q.a],['gh',q.h],['gw',q.w],['gp',q.p],['gm',q.m]])$(i).value=v});
+$('ktog').onclick=()=>{if(!ready)return;conf.koff=!conf.koff;if(!conf.koff)view='kal';saveConf()};
 let page='heute';const show=n=>{page=n;document.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!==n);document.querySelectorAll('nav button').forEach(b=>b.dataset.n===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)};
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.n)});show('heute');
 $('prev').onclick=()=>{sel=plus(sel,-7);draw()};$('next').onclick=()=>{sel=plus(sel,7);if(sel>today)sel=today;draw()};$('now').onclick=()=>{sel=today;draw()};
